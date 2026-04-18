@@ -52,6 +52,13 @@
     transition: all .2s; font-family: 'DM Sans', sans-serif;
   }
   .reset-btn:hover { border-color: var(--accent2); color: var(--accent2); }
+  .admin-open-btn {
+    background: rgba(240,180,41,.15); border: 1px solid rgba(240,180,41,.35);
+    color: var(--accent); padding: 6px 12px; border-radius: 8px;
+    font-size: 12px; cursor: pointer; transition: all .2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .admin-open-btn:hover { background: rgba(240,180,41,.25); border-color: var(--accent); }
 
   /* ── DAY TABS ── */
   .week-nav {
@@ -75,6 +82,78 @@
   }
   .tab-name { font-family: 'Bebas Neue', sans-serif; font-size: 17px; color: var(--text); letter-spacing: 1px; display: block; }
   .tab-label { font-size: 10px; color: var(--muted); display: block; margin-top: 1px; }
+  .history-panel {
+    max-width: 680px; margin: 10px auto 0; padding: 12px 16px;
+    border: 1px solid var(--border); border-radius: 12px;
+    background: var(--surface);
+  }
+  .history-title {
+    font-size: 11px; color: var(--muted); text-transform: uppercase;
+    letter-spacing: 1px; margin-bottom: 8px; font-weight: 600;
+  }
+  .history-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .history-count { font-family: 'Bebas Neue', sans-serif; font-size: 30px; letter-spacing: 1px; color: var(--accent); line-height: 1; }
+  .history-count span { font-size: 14px; color: var(--text); margin-left: 4px; font-family: 'DM Sans', sans-serif; }
+  .history-last { font-size: 12px; color: var(--muted); text-align: right; line-height: 1.45; }
+  .admin-shell { max-width: 680px; margin: 10px auto 0; padding: 0 20px; }
+  .admin-panel {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 14px; margin-top: 10px; display: none;
+  }
+  .admin-panel.show { display: block; }
+  .admin-title {
+    font-size: 11px; letter-spacing: 1.2px; text-transform: uppercase;
+    color: var(--muted); font-weight: 700; margin-bottom: 10px;
+  }
+  .admin-help { font-size: 12px; color: var(--muted); margin-bottom: 10px; line-height: 1.5; }
+  .admin-form-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  .admin-field label {
+    display: block; font-size: 11px; color: var(--muted);
+    text-transform: uppercase; letter-spacing: .8px; margin-bottom: 4px;
+  }
+  .admin-field input, .admin-field select, .admin-field textarea {
+    width: 100%; background: var(--surface2); border: 1px solid var(--border);
+    color: var(--text); border-radius: 8px; padding: 9px 10px;
+    font-family: 'DM Sans', sans-serif; font-size: 13px;
+  }
+  .admin-field textarea { min-height: 74px; resize: vertical; }
+  .admin-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .admin-btn {
+    border: 1px solid var(--border); background: var(--surface2); color: var(--text);
+    border-radius: 8px; padding: 8px 12px; font-size: 12px; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; transition: all .2s;
+  }
+  .admin-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .admin-btn-primary { background: rgba(240,180,41,.15); border-color: rgba(240,180,41,.35); color: var(--accent); }
+  .admin-btn-danger  { border-color: rgba(231,76,60,.35); color: #ff9d94; }
+  .admin-btn-danger:hover { border-color: var(--red); color: var(--red); }
+  .admin-btn:disabled { opacity: .5; cursor: not-allowed; }
+  .admin-list { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+  .admin-item {
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 10px; padding: 10px; display: flex; gap: 10px; justify-content: space-between;
+  }
+  .admin-item-title { font-size: 13px; font-weight: 600; color: var(--text); line-height: 1.3; }
+  .admin-item-meta { font-size: 11px; color: var(--muted); margin-top: 3px; line-height: 1.4; }
+  .admin-item-type { font-size: 10px; text-transform: uppercase; letter-spacing: .8px; color: var(--accent); }
+  .admin-item-actions { display: flex; gap: 6px; align-items: flex-start; }
+  .admin-inline-btn {
+    border: 1px solid var(--border); background: transparent; color: var(--muted);
+    border-radius: 7px; padding: 5px 8px; font-size: 11px; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .admin-inline-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .admin-inline-btn.danger:hover { border-color: var(--red); color: var(--red); }
+  .custom-video-card {
+    background: rgba(240,180,41,.08); border: 1px solid rgba(240,180,41,.25);
+    border-radius: var(--radius); margin-bottom: 12px; padding: 14px 16px;
+  }
+  .custom-video-head {
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+  }
+  .custom-video-tag { font-size: 10px; color: var(--accent); text-transform: uppercase; letter-spacing: .9px; }
+  .custom-video-name { font-size: 14px; font-weight: 700; color: var(--text); margin-top: 3px; }
+  .custom-video-desc { font-size: 12px; color: var(--muted); margin-top: 4px; line-height: 1.45; }
 
   /* ── MAIN ── */
   main { max-width: 680px; margin: 24px auto 0; padding: 0 20px; }
@@ -271,6 +350,7 @@
       <div class="prog-label">PROGRESO SEMANAL: <span id="pct">0</span>%</div>
       <div class="prog-bar"><div class="prog-fill" id="fill"></div></div>
     </div>
+    <button class="admin-open-btn" onclick="toggleAdminPanel()">⚙ Admin</button>
     <button class="reset-btn" onclick="resetAll()">↺ Reiniciar</button>
   </div>
 </header>
@@ -281,6 +361,49 @@
   <div class="day-tab" onclick="showDay(2)" id="tab2"><span class="tab-name">MIÉ</span><span class="tab-label">Isquios</span></div>
   <div class="day-tab" onclick="showDay(3)" id="tab3"><span class="tab-name">JUE</span><span class="tab-label">Abductores</span></div>
   <div class="day-tab" onclick="showDay(4)" id="tab4"><span class="tab-name">VIE</span><span class="tab-label">Completo</span></div>
+</div>
+<div class="history-panel">
+  <div class="history-title">Historial semanal</div>
+  <div class="history-row">
+    <div class="history-count"><span id="weeksCount">0</span><span>semanas completadas</span></div>
+    <div class="history-last" id="weeksLast">Aún no completas una semana</div>
+  </div>
+</div>
+<div class="admin-shell">
+  <div class="admin-panel" id="adminPanel">
+    <div class="admin-title">Panel administrador de videos</div>
+    <div class="admin-help">Desde aquí puedes editar un video actual de la rutina o crear una sesión personalizada por día (título, descripción y link).</div>
+    <div class="admin-form-grid">
+      <div class="admin-field">
+        <label for="adminDaySelect">Día</label>
+        <select id="adminDaySelect" onchange="onAdminDayChange()">
+          <option value="0">Lunes</option>
+          <option value="1">Martes</option>
+          <option value="2">Miércoles</option>
+          <option value="3">Jueves</option>
+          <option value="4">Viernes</option>
+        </select>
+      </div>
+      <div class="admin-field">
+        <label for="adminTitleInput">Título de sesión</label>
+        <input id="adminTitleInput" type="text" placeholder="Ej: Step-up avanzado con mancuernas">
+      </div>
+      <div class="admin-field">
+        <label for="adminDescInput">Descripción</label>
+        <textarea id="adminDescInput" placeholder="Describe el objetivo técnico del video"></textarea>
+      </div>
+      <div class="admin-field">
+        <label for="adminUrlInput">Link de video (YouTube)</label>
+        <input id="adminUrlInput" type="url" placeholder="https://youtu.be/...">
+      </div>
+    </div>
+    <div class="admin-actions">
+      <button class="admin-btn admin-btn-primary" onclick="saveAdminSession()">💾 Guardar</button>
+      <button class="admin-btn" onclick="clearAdminForm()">➕ Nueva sesión</button>
+      <button class="admin-btn admin-btn-danger" id="adminDeleteBtn" onclick="deleteSelectedAdminSession()" disabled>🗑 Eliminar seleccionada</button>
+    </div>
+    <div class="admin-list" id="adminVideoList"></div>
+  </div>
 </div>
 
 <main>
@@ -416,9 +539,8 @@
       <a class="btn-yt" href="https://youtu.be/WrXMqb1oxFg" target="_blank" style="display:inline-flex;margin-bottom:10px">▶ Ver video de cardio en YouTube</a>
     </div>
     <div class="cardio-steps">
-      <div class="cardio-step" onclick="toggleCardio(this)"><div class="cs-cb">✓</div><span class="cs-text">Bloque 1 — Ritmo moderado constante</span><span class="cs-time">10 min</span></div>
-      <div class="cardio-step" onclick="toggleCardio(this)"><div class="cs-cb">✓</div><span class="cs-text">Bloque 2 — Sube un poco la resistencia</span><span class="cs-time">10 min</span></div>
-      <div class="cardio-step" onclick="toggleCardio(this)"><div class="cs-cb">✓</div><span class="cs-text">Bloque 3 — Vuelve al ritmo inicial · Enfría</span><span class="cs-time">5 min</span></div>
+      <div class="cardio-step" onclick="toggleCardio(this)"><div class="cs-cb">✓</div><span class="cs-text">Bloque 1 — Ritmo moderado constante</span><span class="cs-time">7 min</span></div>
+      <div class="cardio-step" onclick="toggleCardio(this)"><div class="cs-cb">✓</div><span class="cs-text">Bloque 2 — Sube un poco la resistencia y mantén</span><span class="cs-time">8 min</span></div>
     </div>
   </div>
 
@@ -490,20 +612,20 @@
     <div class="ex-top" onclick="toggleTip('tip-1-2')">
       <div class="ex-num">03</div>
       <div class="ex-info">
-        <div class="ex-name">Sentadilla con miniband en rodillas</div>
-        <div class="ex-desc">Glúteo medio + cuádriceps · Previene colapso de rodillas</div>
-        <div class="ex-badges"><span class="badge badge-nuevo">🆕 NUEVO</span></div>
+        <div class="ex-name">Step-up al cajón bajo con mancuernas</div>
+        <div class="ex-desc">Vasto medial + cuádriceps + glúteo · Fuerza unilateral segura</div>
+        <div class="ex-badges"><span class="badge badge-nuevo">🆕 NUEVO</span><span class="badge badge-rodilla">🦵 Menisco friendly</span></div>
         <button class="tip-toggle" onclick="event.stopPropagation();toggleTip('tip-1-2')">💡 Ver consejo técnico ▾</button>
       </div>
-      <a class="btn-yt" href="https://youtu.be/o-x_Svr3wK8?t=318" target="_blank" onclick="event.stopPropagation()">▶ YouTube</a>
+      <a class="btn-yt" href="https://youtu.be/dQqApCGd5Ss" target="_blank" onclick="event.stopPropagation()">▶ YouTube</a>
     </div>
-    <div class="ex-tip" id="tip-1-2">La miniband en las rodillas te <strong>obliga a empujar hacia afuera durante toda la sentadilla</strong>. Esto activa el glúteo medio y evita que las rodillas colapsen hacia adentro — el movimiento más dañino para el menisco. Sin peso adicional al principio. El video empieza en el minuto 5:18 donde muestra la variante bilateral.</div>
+    <div class="ex-tip" id="tip-1-2">Usa un cajón bajo (20–30 cm) y sube con control apoyando todo el pie. El impulso lo hace la pierna de arriba, no la de abajo. Mantén la rodilla alineada con la punta del pie para reforzar el <strong>vasto medial</strong> sin valgo de rodilla. Si aparece dolor articular, baja la altura o el peso.</div>
     <div class="sets-tracker">
       <div class="sets-header"><span class="sets-label">📋 Series</span><span class="sets-counter"><span id="cnt-1-2">0</span> / 3 completadas</span></div>
       <div class="sets-list">
-        <div class="set-row" onclick="toggleSet(this,'cnt-1-2',3,'c-1-2')"><div class="set-cb">✓</div><div class="set-info"><div class="set-name">Serie 1 — 12 repeticiones</div><div class="set-reps">Empuja rodillas hacia afuera todo el tiempo</div></div><div class="set-rest">50 seg</div></div>
-        <div class="set-row" onclick="toggleSet(this,'cnt-1-2',3,'c-1-2')"><div class="set-cb">✓</div><div class="set-info"><div class="set-name">Serie 2 — 12 repeticiones</div><div class="set-reps">Mantén la tensión en la banda</div></div><div class="set-rest">50 seg</div></div>
-        <div class="set-row" onclick="toggleSet(this,'cnt-1-2',3,'c-1-2')"><div class="set-cb">✓</div><div class="set-info"><div class="set-name">Serie 3 — 12 repeticiones</div><div class="set-reps">Última serie</div></div><div class="set-rest">—</div></div>
+        <div class="set-row" onclick="toggleSet(this,'cnt-1-2',3,'c-1-2')"><div class="set-cb">✓</div><div class="set-info"><div class="set-name">Serie 1 — 10 reps por pierna</div><div class="set-reps">Sube controlado · Rodilla alineada</div></div><div class="set-rest">60 seg</div></div>
+        <div class="set-row" onclick="toggleSet(this,'cnt-1-2',3,'c-1-2')"><div class="set-cb">✓</div><div class="set-info"><div class="set-name">Serie 2 — 10 reps por pierna</div><div class="set-reps">Mismo peso y técnica · Enfoca vasto medial</div></div><div class="set-rest">60 seg</div></div>
+        <div class="set-row" onclick="toggleSet(this,'cnt-1-2',3,'c-1-2')"><div class="set-cb">✓</div><div class="set-info"><div class="set-name">Serie 3 — 10 reps por pierna</div><div class="set-reps">Última serie · Sin perder postura</div></div><div class="set-rest">—</div></div>
       </div>
     </div>
   </div>
@@ -665,19 +787,19 @@
   </div>
 
   <!-- CARDIO CIERRE MIÉRCOLES -->
-  <div class="section-title">🔥 Cardio — Calentamiento y cierre (después del circuito)</div>
+  <div class="section-title">🔥 Cardio LISS — Cierre del día (15 min)</div>
   <div class="cardio-block">
     <div class="cardio-header">
       <div class="cardio-icon">🚴</div>
       <div>
-        <div class="cardio-title">Bici o elíptica — 10 min</div>
-        <div class="cardio-sub">Ritmo progresivo · Cierra la sesión quemando las últimas calorías</div>
+        <div class="cardio-title">Bici o elíptica — Zona de quema de grasa</div>
+        <div class="cardio-sub">Ritmo constante 65–70% FC máx · Conversación posible con esfuerzo</div>
       </div>
-      <div class="cardio-kcal">~100 kcal</div>
+      <div class="cardio-kcal">~150 kcal</div>
     </div>
     <div class="cardio-steps">
-      <div class="cardio-step" onclick="toggleCardio(this)"><div class="cs-cb">✓</div><span class="cs-text">Bloque 1 — Ritmo suave</span><span class="cs-time">5 min</span></div>
-      <div class="cardio-step" onclick="toggleCardio(this)"><div class="cs-cb">✓</div><span class="cs-text">Bloque 2 — Sube la intensidad · Cierre fuerte</span><span class="cs-time">5 min</span></div>
+      <div class="cardio-step" onclick="toggleCardio(this)"><div class="cs-cb">✓</div><span class="cs-text">Bloque 1 — Ritmo moderado constante</span><span class="cs-time">8 min</span></div>
+      <div class="cardio-step" onclick="toggleCardio(this)"><div class="cs-cb">✓</div><span class="cs-text">Bloque 2 — Mantén el ritmo · Enfría al final</span><span class="cs-time">7 min</span></div>
     </div>
   </div>
 
@@ -929,10 +1051,24 @@
 
 let setsState = JSON.parse(localStorage.getItem('rp2_sets') || '{}');
 let daysState = JSON.parse(localStorage.getItem('rp2_days') || '{}');
+let weeksHistory = JSON.parse(localStorage.getItem('rp2_weeks_history') || '[]');
+let videoOverrides = JSON.parse(localStorage.getItem('rp2_video_overrides') || '{}');
+let customVideoSessions = JSON.parse(localStorage.getItem('rp2_custom_video_sessions') || '[]');
+const dayNames = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes'];
+const baseVideos = [];
+const adminState = { open: false, selectedType: null, selectedId: null };
+if (!Array.isArray(weeksHistory)) weeksHistory = [];
+if (!videoOverrides || typeof videoOverrides !== 'object' || Array.isArray(videoOverrides)) videoOverrides = {};
+if (!Array.isArray(customVideoSessions)) customVideoSessions = [];
 
 window.addEventListener('DOMContentLoaded', () => {
+  initializeVideoCatalog();
+  applyVideoOverrides();
+  renderCustomSessions();
+  initAdminPanel();
   restoreState();
   recalcProgress();
+  renderWeeksHistory();
 });
 
 function restoreState() {
@@ -946,6 +1082,336 @@ function restoreState() {
   });
   // Actualiza los contadores visibles
   document.querySelectorAll('.exercise-card').forEach(card => syncCardCounter(card));
+}
+
+function initializeVideoCatalog() {
+  baseVideos.length = 0;
+  document.querySelectorAll('.day-panel .btn-yt').forEach((link, idx) => {
+    if (link.closest('.custom-video-card')) return;
+    const dayPanel = link.closest('.day-panel');
+    if (!dayPanel) return;
+    const dayIdx = Number(dayPanel.id.replace('day', ''));
+    const id = `base-${idx}`;
+    link.dataset.videoId = id;
+    link.dataset.defaultHref = link.getAttribute('href') || '';
+    link.dataset.defaultLabel = link.textContent.trim();
+    const titleEl = getVideoTitleElement(link);
+    const descEl = getVideoDescriptionElement(link);
+    if (titleEl) titleEl.dataset.defaultText = titleEl.textContent.trim();
+    if (descEl) descEl.dataset.defaultText = descEl.textContent.trim();
+    baseVideos.push({ id, dayIdx, link, titleEl, descEl });
+  });
+}
+
+function getVideoTitleElement(link) {
+  const exCard = link.closest('.exercise-card');
+  if (exCard) return exCard.querySelector('.ex-name');
+  const cardio = link.closest('.cardio-block');
+  if (cardio) return cardio.querySelector('.cardio-title');
+  return null;
+}
+
+function getVideoDescriptionElement(link) {
+  const exCard = link.closest('.exercise-card');
+  if (exCard) return exCard.querySelector('.ex-desc');
+  const cardio = link.closest('.cardio-block');
+  if (cardio) return cardio.querySelector('.cardio-sub');
+  return null;
+}
+
+function applyVideoOverrides() {
+  baseVideos.forEach(video => {
+    const override = videoOverrides[video.id] || {};
+    const defaultHref = video.link.dataset.defaultHref || '';
+    const defaultLabel = video.link.dataset.defaultLabel || '▶ YouTube';
+    if (video.titleEl) video.titleEl.textContent = video.titleEl.dataset.defaultText || video.titleEl.textContent;
+    if (video.descEl) video.descEl.textContent = video.descEl.dataset.defaultText || video.descEl.textContent;
+    video.link.classList.remove('disabled');
+    video.link.textContent = defaultLabel;
+    if (defaultHref) video.link.setAttribute('href', defaultHref);
+    else video.link.removeAttribute('href');
+
+    if (override.deleted) {
+      video.link.classList.add('disabled');
+      video.link.removeAttribute('href');
+      video.link.textContent = '🚫 Video eliminado';
+      return;
+    }
+    if (override.url) video.link.setAttribute('href', override.url);
+    if (override.title && video.titleEl) video.titleEl.textContent = override.title;
+    if (override.description && video.descEl) video.descEl.textContent = override.description;
+  });
+}
+
+function renderCustomSessions() {
+  document.querySelectorAll('.custom-video-card').forEach(el => el.remove());
+  customVideoSessions.forEach(session => {
+    const panel = document.getElementById(`day${session.dayIdx}`);
+    if (!panel) return;
+    const card = document.createElement('div');
+    card.className = 'custom-video-card';
+    card.dataset.customId = session.id;
+
+    const head = document.createElement('div');
+    head.className = 'custom-video-head';
+    const textWrap = document.createElement('div');
+    const tag = document.createElement('div');
+    tag.className = 'custom-video-tag';
+    tag.textContent = 'Sesión personalizada';
+    const name = document.createElement('div');
+    name.className = 'custom-video-name';
+    name.textContent = session.title;
+    const desc = document.createElement('div');
+    desc.className = 'custom-video-desc';
+    desc.textContent = session.description;
+    textWrap.appendChild(tag);
+    textWrap.appendChild(name);
+    textWrap.appendChild(desc);
+
+    const link = document.createElement('a');
+    link.className = 'btn-yt';
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.href = session.url;
+    link.textContent = '▶ YouTube';
+
+    head.appendChild(textWrap);
+    head.appendChild(link);
+    card.appendChild(head);
+
+    const doneWrap = panel.querySelector('.day-done-wrap');
+    if (doneWrap) panel.insertBefore(card, doneWrap);
+    else panel.appendChild(card);
+  });
+}
+
+function toggleAdminPanel() {
+  adminState.open = !adminState.open;
+  const panel = document.getElementById('adminPanel');
+  if (!panel) return;
+  panel.classList.toggle('show', adminState.open);
+  if (adminState.open) renderAdminVideoList();
+}
+
+function initAdminPanel() {
+  const daySelect = document.getElementById('adminDaySelect');
+  if (daySelect) daySelect.value = '0';
+  clearAdminForm();
+  renderAdminVideoList();
+}
+
+function onAdminDayChange() {
+  clearAdminForm();
+  renderAdminVideoList();
+}
+
+function getCurrentAdminDay() {
+  const daySelect = document.getElementById('adminDaySelect');
+  return daySelect ? Number(daySelect.value) : 0;
+}
+
+function buildAdminSessions(dayIdx) {
+  const baseSessions = baseVideos
+    .filter(video => video.dayIdx === dayIdx)
+    .map(video => ({
+      type: 'base',
+      id: video.id,
+      title: video.titleEl ? video.titleEl.textContent.trim() : 'Video',
+      description: video.descEl ? video.descEl.textContent.trim() : '',
+      url: video.link.getAttribute('href') || '',
+      deleted: video.link.classList.contains('disabled')
+    }));
+  const custom = customVideoSessions
+    .filter(session => session.dayIdx === dayIdx)
+    .map(session => ({
+      type: 'custom',
+      id: session.id,
+      title: session.title,
+      description: session.description,
+      url: session.url,
+      deleted: false
+    }));
+  return [...baseSessions, ...custom];
+}
+
+function renderAdminVideoList() {
+  const container = document.getElementById('adminVideoList');
+  if (!container) return;
+  const dayIdx = getCurrentAdminDay();
+  const sessions = buildAdminSessions(dayIdx);
+  container.innerHTML = '';
+
+  if (sessions.length === 0) {
+    const empty = document.createElement('div');
+    empty.className = 'admin-item-meta';
+    empty.textContent = 'No hay sesiones para este día.';
+    container.appendChild(empty);
+    return;
+  }
+
+  sessions.forEach(session => {
+    const item = document.createElement('div');
+    item.className = 'admin-item';
+
+    const info = document.createElement('div');
+    const type = document.createElement('div');
+    type.className = 'admin-item-type';
+    type.textContent = session.type === 'base' ? 'Rutina base' : 'Personalizado';
+    const title = document.createElement('div');
+    title.className = 'admin-item-title';
+    title.textContent = session.title + (session.deleted ? ' (eliminado)' : '');
+    const meta = document.createElement('div');
+    meta.className = 'admin-item-meta';
+    meta.textContent = `${session.description || 'Sin descripción'} · ${session.url || 'Sin link'}`;
+    info.appendChild(type);
+    info.appendChild(title);
+    info.appendChild(meta);
+
+    const actions = document.createElement('div');
+    actions.className = 'admin-item-actions';
+    const editBtn = document.createElement('button');
+    editBtn.className = 'admin-inline-btn';
+    editBtn.textContent = 'Editar';
+    editBtn.onclick = () => selectAdminSession(session.type, session.id);
+    const delBtn = document.createElement('button');
+    delBtn.className = 'admin-inline-btn danger';
+    delBtn.textContent = 'Eliminar';
+    delBtn.onclick = () => deleteAdminSessionById(session.type, session.id);
+    actions.appendChild(editBtn);
+    actions.appendChild(delBtn);
+
+    item.appendChild(info);
+    item.appendChild(actions);
+    container.appendChild(item);
+  });
+}
+
+function selectAdminSession(type, id) {
+  const daySelect = document.getElementById('adminDaySelect');
+  const titleInput = document.getElementById('adminTitleInput');
+  const descInput = document.getElementById('adminDescInput');
+  const urlInput = document.getElementById('adminUrlInput');
+  if (!daySelect || !titleInput || !descInput || !urlInput) return;
+
+  adminState.selectedType = type;
+  adminState.selectedId = id;
+
+  if (type === 'base') {
+    const base = baseVideos.find(video => video.id === id);
+    if (!base) return;
+    const override = videoOverrides[id] || {};
+    daySelect.value = String(base.dayIdx);
+    daySelect.disabled = true;
+    titleInput.value = override.title || (base.titleEl ? (base.titleEl.dataset.defaultText || base.titleEl.textContent) : '');
+    descInput.value = override.description || (base.descEl ? (base.descEl.dataset.defaultText || base.descEl.textContent) : '');
+    urlInput.value = override.url || (base.link.dataset.defaultHref || '');
+  } else {
+    const custom = customVideoSessions.find(session => session.id === id);
+    if (!custom) return;
+    daySelect.value = String(custom.dayIdx);
+    daySelect.disabled = false;
+    titleInput.value = custom.title;
+    descInput.value = custom.description;
+    urlInput.value = custom.url;
+  }
+  updateAdminDeleteButton();
+}
+
+function updateAdminDeleteButton() {
+  const btn = document.getElementById('adminDeleteBtn');
+  if (!btn) return;
+  btn.disabled = !adminState.selectedType || !adminState.selectedId;
+}
+
+function clearAdminForm() {
+  const daySelect = document.getElementById('adminDaySelect');
+  const titleInput = document.getElementById('adminTitleInput');
+  const descInput = document.getElementById('adminDescInput');
+  const urlInput = document.getElementById('adminUrlInput');
+  if (!daySelect || !titleInput || !descInput || !urlInput) return;
+  daySelect.disabled = false;
+  titleInput.value = '';
+  descInput.value = '';
+  urlInput.value = '';
+  adminState.selectedType = null;
+  adminState.selectedId = null;
+  updateAdminDeleteButton();
+}
+
+function persistAdminVideoData() {
+  localStorage.setItem('rp2_video_overrides', JSON.stringify(videoOverrides));
+  localStorage.setItem('rp2_custom_video_sessions', JSON.stringify(customVideoSessions));
+}
+
+function saveAdminSession() {
+  const daySelect = document.getElementById('adminDaySelect');
+  const titleInput = document.getElementById('adminTitleInput');
+  const descInput = document.getElementById('adminDescInput');
+  const urlInput = document.getElementById('adminUrlInput');
+  if (!daySelect || !titleInput || !descInput || !urlInput) return;
+
+  const dayIdx = Number(daySelect.value);
+  const title = titleInput.value.trim();
+  const description = descInput.value.trim();
+  const url = urlInput.value.trim();
+
+  if (!title || !description || !url) {
+    alert('Completa título, descripción y link del video.');
+    return;
+  }
+  try {
+    const parsed = new URL(url);
+    if (!['http:', 'https:'].includes(parsed.protocol)) throw new Error('bad protocol');
+  } catch (e) {
+    alert('El link debe ser una URL válida (http o https).');
+    return;
+  }
+
+  if (adminState.selectedType === 'base' && adminState.selectedId) {
+    videoOverrides[adminState.selectedId] = { title, description, url, deleted: false };
+  } else if (adminState.selectedType === 'custom' && adminState.selectedId) {
+    customVideoSessions = customVideoSessions.map(session =>
+      session.id === adminState.selectedId ? { ...session, dayIdx, title, description, url } : session
+    );
+  } else {
+    customVideoSessions.unshift({
+      id: `custom-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`,
+      dayIdx,
+      title,
+      description,
+      url
+    });
+  }
+
+  persistAdminVideoData();
+  applyVideoOverrides();
+  renderCustomSessions();
+  renderAdminVideoList();
+  clearAdminForm();
+}
+
+function deleteAdminSessionById(type, id) {
+  adminState.selectedType = type;
+  adminState.selectedId = id;
+  updateAdminDeleteButton();
+  deleteSelectedAdminSession();
+}
+
+function deleteSelectedAdminSession() {
+  if (!adminState.selectedType || !adminState.selectedId) return;
+  if (!confirm('¿Eliminar esta sesión de video?')) return;
+
+  if (adminState.selectedType === 'base') {
+    videoOverrides[adminState.selectedId] = { deleted: true };
+  } else {
+    customVideoSessions = customVideoSessions.filter(session => session.id !== adminState.selectedId);
+  }
+
+  persistAdminVideoData();
+  applyVideoOverrides();
+  renderCustomSessions();
+  renderAdminVideoList();
+  clearAdminForm();
 }
 
 // ── Navegación entre días ─────────────────────────────────────────
@@ -1006,6 +1472,7 @@ function markDone(dayIdx) {
   daysState[dayIdx] = true;
   localStorage.setItem('rp2_days', JSON.stringify(daysState));
   document.getElementById('tab' + dayIdx).classList.add('done');
+  registerCompletedWeek();
   // Avanza automáticamente al día siguiente si no es viernes
   if (dayIdx < 4) setTimeout(() => showDay(dayIdx + 1), 350);
 }
@@ -1028,6 +1495,50 @@ function resetAll() {
   document.querySelectorAll('.sets-counter span').forEach(s => s.textContent = '0');
   document.querySelectorAll('.cardio-step').forEach(s => s.classList.remove('done'));
   recalcProgress();
+  renderWeeksHistory();
+}
+
+function registerCompletedWeek() {
+  const fullWeekDone = [0, 1, 2, 3, 4].every(i => daysState[i]);
+  if (!fullWeekDone) return;
+
+  const weekKey = getIsoWeekKey(new Date());
+  const exists = weeksHistory.some(w => w.weekKey === weekKey);
+  if (exists) return;
+
+  weeksHistory.unshift({
+    weekKey,
+    completedAt: new Date().toISOString()
+  });
+  localStorage.setItem('rp2_weeks_history', JSON.stringify(weeksHistory));
+  renderWeeksHistory();
+}
+
+function renderWeeksHistory() {
+  const weeksCount = document.getElementById('weeksCount');
+  const weeksLast = document.getElementById('weeksLast');
+  if (!weeksCount || !weeksLast) return;
+
+  weeksCount.textContent = String(weeksHistory.length);
+  if (weeksHistory.length === 0) {
+    weeksLast.textContent = 'Aún no completas una semana';
+    return;
+  }
+
+  const latest = new Date(weeksHistory[0].completedAt);
+  const dateTxt = Number.isNaN(latest.getTime())
+    ? weeksHistory[0].weekKey
+    : latest.toLocaleDateString('es-CL', { day: '2-digit', month: '2-digit', year: 'numeric' });
+  weeksLast.textContent = `Último cierre: ${dateTxt} (${weeksHistory[0].weekKey})`;
+}
+
+function getIsoWeekKey(date) {
+  const utcDate = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+  const dayNum = utcDate.getUTCDay() || 7;
+  utcDate.setUTCDate(utcDate.getUTCDate() + 4 - dayNum);
+  const yearStart = new Date(Date.UTC(utcDate.getUTCFullYear(), 0, 1));
+  const weekNo = Math.ceil((((utcDate - yearStart) / 86400000) + 1) / 7);
+  return `${utcDate.getUTCFullYear()}-W${String(weekNo).padStart(2, '0')}`;
 }
 </script>
 </body>
