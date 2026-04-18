@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi Rutina de Piernas 💪</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0d0f;
+    --surface: #16171a;
+    --surface2: #1e2026;
+    --border: #2a2d35;
+    --accent: #f0b429;
+    --accent2: #e05c2a;
+    --green: #2ecc71;
+    --red: #e74c3c;
+    --text: #e8eaf0;
+    --muted: #6b7280;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    padding-bottom: 60px;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: linear-gradient(135deg, #1a1200 0%, #0d0d0f 60%);
+    border-bottom: 1px solid var(--border);
+    padding: 22px 20px 18px;
+    position: sticky; top: 0; z-index: 100;
+  }
+  .header-inner {
+    max-width: 680px; margin: 0 auto;
+    display: flex; align-items: center;
+    justify-content: space-between; gap: 14px; flex-wrap: wrap;
+  }
+  .logo { font-family: 'Bebas Neue', sans-serif; font-size: 26px; letter-spacing: 2px; color: var(--accent); }
+  .logo span { color: var(--text); }
+  .prog-wrap { flex: 1; min-width: 140px; }
+  .prog-label { font-size: 11px; color: var(--muted); margin-bottom: 5px; letter-spacing: .5px; }
+  .prog-bar { height: 6px; background: var(--border); border-radius: 99px; overflow: hidden; }
+  .prog-fill { height: 100%; background: linear-gradient(90deg, var(--accent2), var(--accent)); border-radius: 99px; transition: width .5s ease; width: 0%; }
+  .reset-btn {
+    background: none; border: 1px solid var(--border); color: var(--muted);
+    padding: 6px 12px; border-radius: 8px; font-size: 12px; cursor: pointer;
+    transition: all .2s; font-family: 'DM Sans', sans-serif;
+  }
+  .reset-btn:hover { border-color: var(--accent2); color: var(--accent2); }
+
+  /* ── DAY TABS ── */
+  .week-nav {
+    max-width: 680px; margin: 20px auto 0; padding: 0 20px;
+    display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none;
+  }
+  .week-nav::-webkit-scrollbar { display: none; }
+  .day-tab {
+    flex-shrink: 0; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: 9px 14px; cursor: pointer; transition: all .2s;
+    text-align: center; min-width: 72px; position: relative;
+  }
+  .day-tab:hover { border-color: var(--accent); }
+  .day-tab.active { background: var(--accent); border-color: var(--accent); }
+  .day-tab.active .tab-name, .day-tab.active .tab-label { color: #000 !important; }
+  .day-tab.done::after {
+    content: '✓'; position: absolute; top: -6px; right: -6px;
+    background: var(--green); color: #000; font-size: 10px; font-weight: 700;
+    width: 16px; height: 16px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .tab-name { font-family: 'Bebas Neue', sans-serif; font-size: 17px; color: var(--text); letter-spacing: 1px; display: block; }
+  .tab-label { font-size: 10px; color: var(--muted); display: block; margin-top: 1px; }
+
+  /* ── MAIN ── */
+  main { max-width: 680px; margin: 24px auto 0; padding: 0 20px; }
+  .day-panel { display: none; }
+  .day-panel.active { display: block; }
+
+  .day-title { font-family: 'Bebas Neue', sans-serif; font-size: 34px; letter-spacing: 2px; line-height: 1; }
+  .day-title span { color: var(--accent); }
+  .day-meta { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+  .tag { font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 6px; letter-spacing: .4px; text-transform: uppercase; }
+  .tag-orange { background: rgba(224,92,42,.18); color: var(--accent2); border: 1px solid rgba(224,92,42,.3); }
+  .tag-yellow { background: rgba(240,180,41,.15); color: var(--accent); border: 1px solid rgba(240,180,41,.3); }
+  .tag-green  { background: rgba(46,204,113,.15); color: var(--green); border: 1px solid rgba(46,204,113,.3); }
+
+  .section-title { font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin: 22px 0 10px; }
+
+  .warmup-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 14px 16px; display: flex; align-items: center; gap: 12px; margin-bottom: 8px;
+  }
+  .warmup-icon { font-size: 26px; flex-shrink: 0; }
+  .warmup-name { font-weight: 600; font-size: 14px; }
+  .warmup-detail { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  .safety-box {
+    background: rgba(231,76,60,.08); border: 1px solid rgba(231,76,60,.25);
+    border-radius: var(--radius); padding: 12px 16px; font-size: 13px;
+    color: #ff9d94; margin-bottom: 18px; line-height: 1.6;
+  }
+  .safety-box strong { color: var(--red); }
+
+  /* ── EXERCISE CARD ── */
+  .exercise-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); margin-bottom: 14px; overflow: hidden;
+    transition: border-color .2s;
+    animation: fadeUp .3s ease both;
+  }
+  @keyframes fadeUp { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+  .exercise-card.all-done { border-color: rgba(46,204,113,.45); background: rgba(46,204,113,.04); }
+
+  .ex-top {
+    display: flex; align-items: flex-start;
+    padding: 14px 16px; gap: 12px; cursor: pointer;
+  }
+  .ex-num { font-family:'Bebas Neue',sans-serif; font-size: 20px; color: var(--accent); width:24px; flex-shrink:0; padding-top:1px; }
+  .ex-info { flex: 1; }
+  .ex-name { font-weight: 600; font-size: 15px; color: var(--text); line-height: 1.3; }
+  .ex-desc { font-size: 12px; color: var(--muted); margin-top: 3px; }
+  .ex-badges { display: flex; gap: 5px; margin-top: 6px; flex-wrap: wrap; }
+  .badge { font-size: 10px; padding: 2px 7px; border-radius: 5px; font-weight: 500; }
+  .badge-curso { background: rgba(224,92,42,.2); color: var(--accent2); }
+  .badge-nuevo { background: rgba(240,180,41,.2); color: var(--accent); }
+  .badge-rodilla { background: rgba(80,160,255,.2); color: #5aa0ff; }
+
+  /* botón YouTube — abre la app/web de YouTube directamente */
+  .btn-yt {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: #ff0000; color: #fff !important;
+    padding: 8px 13px; border-radius: 8px; font-size: 12px; font-weight: 700;
+    text-decoration: none; white-space: nowrap;
+    transition: background .2s; flex-shrink: 0;
+    font-family: 'DM Sans', sans-serif;
+    margin-top: 2px;
+  }
+  .btn-yt:hover { background: #cc0000; }
+  .btn-yt.disabled {
+    background: var(--border); color: var(--muted) !important;
+    pointer-events: none;
+  }
+
+  .tip-toggle {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 12px; color: var(--muted); cursor: pointer;
+    margin-top: 6px; background: none; border: none;
+    font-family: 'DM Sans', sans-serif; padding: 0;
+    transition: color .2s;
+  }
+  .tip-toggle:hover { color: var(--accent); }
+
+  .ex-tip {
+    padding: 0 16px 14px 52px;
+    font-size: 13px; color: var(--muted); line-height: 1.6;
+    display: none;
+  }
+  .ex-tip.show { display: block; }
+
+  /* ── SETS TRACKER ── */
+  .sets-tracker { padding: 0 16px 14px 52px; border-top: 1px solid var(--border); }
+  .sets-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 0 8px;
+  }
+  .sets-label { font-size: 12px; color: var(--muted); font-weight: 600; letter-spacing: .5px; text-transform: uppercase; }
+  .sets-counter { font-size: 12px; color: var(--muted); }
+  .sets-counter span { color: var(--accent); font-weight: 700; }
+  .sets-list { display: flex; flex-direction: column; gap: 8px; }
+
+  .set-row {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--surface2); border-radius: 10px;
+    padding: 10px 14px; cursor: pointer;
+    border: 1px solid var(--border);
+    transition: all .2s; user-select: none;
+  }
+  .set-row:hover { border-color: var(--accent); }
+  .set-row.done { background: rgba(46,204,113,.08); border-color: rgba(46,204,113,.35); }
+
+  .set-cb {
+    width: 22px; height: 22px; border-radius: 50%;
+    border: 2px solid var(--border); background: none;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; color: transparent; flex-shrink: 0;
+    transition: all .2s;
+  }
+  .set-row.done .set-cb { background: var(--green); border-color: var(--green); color: #000; }
+
+  .set-info { flex: 1; }
+  .set-name { font-size: 13px; font-weight: 600; color: var(--text); }
+  .set-row.done .set-name { color: var(--muted); text-decoration: line-through; }
+  .set-reps { font-size: 11px; color: var(--muted); margin-top: 1px; }
+  .set-rest { font-size: 11px; color: var(--muted); background: var(--surface); padding: 3px 8px; border-radius: 6px; white-space: nowrap; }
+
+  /* day done btn */
+  .day-done-wrap { margin-top: 28px; text-align: center; }
+  .btn-day-done {
+    background: linear-gradient(135deg, var(--accent2), var(--accent));
+    color: #000; border: none; padding: 14px 38px; border-radius: 12px;
+    font-size: 15px; font-weight: 700; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; letter-spacing: .3px;
+    transition: all .2s; box-shadow: 0 4px 20px rgba(240,180,41,.2);
+  }
+  .btn-day-done:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(240,180,41,.3); }
+
+  /* ── CARDIO / FAT-LOSS BLOCKS ── */
+  .cardio-block {
+    background: linear-gradient(135deg, rgba(224,92,42,.12), rgba(240,60,60,.08));
+    border: 1px solid rgba(224,92,42,.35);
+    border-radius: var(--radius); margin-bottom: 12px; overflow: hidden;
+  }
+  .cardio-header { display: flex; align-items: center; gap: 12px; padding: 13px 16px; }
+  .cardio-icon { font-size: 26px; flex-shrink: 0; }
+  .cardio-title { font-weight: 700; font-size: 14px; color: var(--accent2); }
+  .cardio-sub   { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .cardio-kcal  {
+    margin-left: auto; background: rgba(224,92,42,.2);
+    border: 1px solid rgba(224,92,42,.4); color: var(--accent2);
+    padding: 4px 10px; border-radius: 8px; font-size: 11px; font-weight: 700;
+    white-space: nowrap; flex-shrink: 0;
+  }
+  .cardio-steps { padding: 0 16px 14px 54px; display: flex; flex-direction: column; gap: 6px; border-top: 1px solid rgba(224,92,42,.2); }
+  .cardio-step {
+    display: flex; align-items: center; gap: 8px;
+    background: rgba(224,92,42,.07); border-radius: 8px;
+    padding: 8px 12px; cursor: pointer;
+    border: 1px solid rgba(224,92,42,.15); transition: all .2s; user-select: none;
+  }
+  .cardio-step.done { background: rgba(46,204,113,.08); border-color: rgba(46,204,113,.35); }
+  .cardio-step:active { transform: scale(.98); }
+  .cs-cb {
+    width: 20px; height: 20px; border-radius: 50%;
+    border: 2px solid rgba(224,92,42,.4); background: none;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; color: transparent; flex-shrink: 0; transition: all .2s;
+  }
+  .cardio-step.done .cs-cb { background: var(--green); border-color: var(--green); color: #000; }
+  .cs-text { font-size: 12px; font-weight: 600; color: var(--text); flex: 1; }
+  .cardio-step.done .cs-text { color: var(--muted); text-decoration: line-through; }
+  .cs-time { font-size: 11px; color: var(--accent2); font-weight: 700; white-space: nowrap; }
+  .kcal-banner {
+    background: rgba(224,92,42,.1); border: 1px solid rgba(224,92,42,.25);
+    border-radius: var(--radius); padding: 12px 16px; margin-bottom: 18px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .kcal-num { font-family: 'Bebas Neue', sans-serif; font-size: 32px; color: var(--accent2); line-height: 1; }
+  .kcal-label { font-size: 11px; color: var(--muted); line-height: 1.5; }
+  .kcal-label strong { color: var(--accent2); display: block; font-size: 13px; }
+
+  @media (max-width: 420px) {
+    .day-title { font-size: 28px; }
+    .ex-name { font-size: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div>
+      <div class="logo">RUTINA<span> PIERNAS</span></div>
+      <div style="font-size:11px;color:var(--muted);margin-top:3px;">Meniscos · Pérdida de grasa · Fuerza · Lun–Vie</div>
+    </div>
+    <div class="prog-wrap">
+      <div class="prog-label">PROGRESO SEMANAL: <span id="pct">0</span>%</div>
+      <div class="prog-bar"><div class="prog-fill" id="fill"></div></div>
+    </div>
+    <button class="reset-btn" onclick="resetAll()">↺ Reiniciar</button>
+  </div>
+</header>
+
+<div class="week-nav">
+  <div class="day-tab active" onclick="showDay(0)" id="tab0"><span class="tab-name">LUN</span><span class="tab-label">Glúteos</span></div>
+  <div class="day-tab" onclick="showDay(1)" id="tab1"><span class="tab-name">MAR</span><span class="tab-label">Cardio+Cuád</span></div>
+  <div class="day-tab" onclick="showDay(2)" id="tab2"><span class="tab-name">MIÉ</span><span class="tab-label">Isquios</span></div>
+  <div class="day-tab" onclick="showDay(3)" id="tab3"><span class="tab-name">JUE</span><span class="tab-label">Abductores</span></div>
+  <div class="day-tab" onclick="showDay(4)" id="tab4"><span class="tab-name">VIE</span><span class="tab-label">Completo</span></div>
+</div>
+
+<main>
+
+<!-- ════════════════════════════ LUNES ════════════════════════════ -->
+<div class="day-panel active" id="day0">
+  <div style="margin-bottom:18px">
+    <div class="day-title">LUNES — <span>GLÚTEOS</span> + CARDIO LISS</div>
+    <div class="day-meta">
+      <span class="tag tag-orange">🔥 50–55 MIN</span>
+      <span class="tag tag-yellow">🎯 Glúteo mayor · Isquiotibiales</span>
+      <span class="tag tag-green">✅ Seguro para meniscos</span>
+    </div>
+  </div>
+
+  <div class="kcal-banner">
+    <div class="kcal-num">~380</div>
+    <div class="kcal-label"><strong>Calorías estimadas quemadas</strong>Fuerza + cardio LISS · Basado en 80 kg de peso corporal · Varía según intensidad</div>
+  </div>
+
+  <div class="safety-box"><strong>⚠️ Regla de oro:</strong> Si sientes dolor articular en la rodilla (no cansancio muscular), para el ejercicio. Los crujidos sin dolor son normales.</div>
+
+  <div class="section-title">🌡️ Calentamiento — 5 min</div>
+  <div class="warmup-card"><div class="warmup-icon">🚴</div><div class="warmup-info"><div class="warmup-name">Bici estática o elíptica</div><div class="warmup-detail">5 min · Resistencia baja · Cadencia suave</div></div></div>
+
+  <div class="section-title">💪 Ejercicios</div>
+
+  <!-- 01 -->
+  <div class="exercise-card" id="c-0-0">
+    <div class="ex-top" onclick="toggleTip('tip-0-0')">
+      <div class="ex-num">01</div>
+      <div class="ex-info">
+        <div class="ex-name">Patada de glúteo en cuadrupedia con banda</div>
+        <div class="ex-desc">Glúteo mayor · Extensión de cadera · Sin carga en rodilla</div>
+        <div class="ex-badges"><span class="badge badge-nuevo">🆕 NUEVO</span><span class="badge badge-rodilla">🦵 Seguro rodilla</span></div>
+        <button class="tip-toggle" onclick="event.stopPropagation();toggleTip('tip-0-0')">💡 Ver consejo técnico ▾</button>
+      </div>
+      <a class="btn-yt" href="https://youtu.be/Zg6Rs1EbAMk" target="_blank" onclick="event.stopPropagation()">▶ YouTube</a>
+    </div>
+    <div class="ex-tip" id="tip-0-0">A cuatro apoyos (manos y rodillas), banda en el tobillo. Lleva una pierna hacia atrás y arriba con la rodilla doblada a 90° — el movimiento viene de la cadera, no de la espalda. <strong>Aprieta el glúteo 1 segundo arriba</strong>. La espalda debe quedarse quieta y neutra, no se arquea. Baja lento en 2 segundos.</div>
+    <div class="sets-tracker">
+      <div class="sets-header"><span class="sets-label">📋 Series</span><span class="sets-counter"><span id="cnt-0-0">0</span> / 3 completadas</span></div>
+      <div class="sets-list">
+        <div class="set-row" id="s-0-0-0" onclick="toggleSet(this,'cnt-0-0',3,'c-0-0')"><div class="set-cb">✓</div><div class="set-info"><div class="set-name">Serie 1 — 15 reps pierna derecha + 15 izquierda</div><div class="set-reps">Aprieta glúteo 1 seg arriba · Espalda quieta</div></div><div class="set-rest">45 seg</div></div>
+        <div class="set-row" id="s-0-0-1" onclick="toggleSet(this,'cnt-0-0',3,'c-0-0')"><div class="set-cb">✓</div><div class="set-info"><div class="set-name">Serie 2 — 15 reps pierna derecha + 15 izquierda</div><div class="set-reps">Baja lento 2 seg · Movimiento de cadera</div></div><div class="set-rest">45 seg</div></div>
+        <div class="set-row" id="s-0-0-2" onclick="toggleSet(this,'cnt-0-0',3,'c-0-0')"><div class="set-cb">✓</div><div class="set-info"><div class="set-name">Serie 3 — 15 reps pierna derecha + 15 izquierda</div><div class="set-reps">Última serie · Aprieta al máximo arriba</div></div><div class="set-rest">—</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 02 -->
+  <div class="exercise-card" id="c-0-1">
+    <div class="ex-top" onclick="toggleTip('tip-0-1')">
+      <div class="ex-num">02</div>
+      <div class="ex-info">
+        <div class="ex-name">Concha lateral con banda</div>
+        <div class="ex-desc">Glúteo medio · Rotadores externos de cadera</div>
+        <div class="ex-badges"><span class="badge badge-nuevo">🆕 NUEVO</span><span class="badge badge-rodilla">🦵 Seguro rodilla</span></div>
+        <button class="tip-toggle" onclick="event.stopPropagation();toggleTip('tip-0-1')">💡 Ver consejo técnico ▾</button>
+      </div>
+      <a class="btn-yt" href="https://youtu.be/_XGt2z2lOjA" target="_blank" onclick="event.stopPropagation()">▶ YouTube</a>
+    </div>
+    <div class="ex-tip" id="tip-0-1">Miniband por encima de las rodillas. Tumbado de lado, rodillas a 45°. Abre la rodilla de arriba como una almeja. La cadera <strong>no debe rotar hacia atrás</strong>. Este ejercicio activa el glúteo medio, que estabiliza directamente tu rodilla.</div>
+    <div class="sets-tracker">
+      <div class="sets-header"><span class="sets-label">📋 Series</span><span class="sets-counter"><span id="cnt-0-1">0</span> / 4 completadas</span></div>
+      <div class="sets-list">
+        <div class="set-row" onclick="toggleSet(this,'cnt-0-1',4,'c-0-1')"><div class="set-cb">✓</div><div class="set-info"><div class="set-name">Serie 1 — 12 reps derecha + 12 izquierda</div><div class="set-reps">No rotar la cadera · Apertura controlada</div></div><div class="set-rest">40 seg</div></div>
+        <div class="set-row" onclick="toggleSet(this,'cnt-0-1',4,'c-0-1')"><div class="set-cb">✓</div><div class="set-info"><div class="set-name">Serie 2 — 12 reps derecha + 12 izquierda</div><div class="set-reps">Baja la rodilla en 2 segundos</div></div><div class="set-rest">40 seg</div></div>
+        <div class="set-row" onclick="toggleSet(this,'cnt-0-1',4,'c-0-1')"><div class="set-cb">✓</div><div class="set-info"><div class="set-name">Serie 3 — 12 reps derecha + 12 izquierda</div><div class="set-reps">Mantén el control</div></div><div class="set-rest">40 seg</div></div>
+        <div class="set-row" onclick="toggleSet(this,'cnt-0-1',4,'c-0-1')"><div class="set-cb">✓</div><div class="set-info"><div class="set-name">Serie 4 — 12 reps derecha + 12 izquierda</div><div class="set-reps">Última serie</div></div><div class="set-rest">—</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 03 -->
+  <div class="exercise-card" id="c-0-2">
+    <div class="ex-top" onclick="toggleTip('tip-0-2')">
+      <div class="ex-num">03</div>
+      <div class="ex-info">
+        <div class="ex-name">Elevación de pierna recta (tumbado)</div>
+        <div class="ex-desc">Cuádriceps sin doblar la rodilla · Flexores de cadera</div>
+        <div class="ex-badges"><span class="badge badge-nuevo">🆕 NUEVO</span><span class="badge badge-rodilla">🦵 Sin comprimir menisco</span></div>
+        <button class="tip-toggle" onclick="event.stopPropagation();toggleTip('tip-0-2')">💡 Ver consejo técnico ▾</button>
+      </div>
+      <a class="btn-yt" href="https://youtu.be/qamAT98Z8xE" target="_blank" onclick="event.stopPropagation()">▶ YouTube</a>
+    </div>
+    <div class="ex-tip" id="tip-0-2">Tumbado boca arriba. Una pierna doblada con pie en el suelo, la otra <strong>completamente estirada</strong>. Sube la pierna estirada hasta la altura de la rodilla contraria apretando el cuádriceps. La rodilla nunca se doble — así activas el músculo sin comprimir el menisco.</div>
+    <div class="sets-tracker">
+      <div class="sets-header"><span class="sets-label">📋 Series</span><span class="sets-counter"><span id="cnt-0-2">0</span> / 3 completadas</span></div>
+      <div class="sets-list">
+        <div class="set-row" onclick="toggleSet(this,'cnt-0-2',3,'c-0-2')"><div class="set-cb">✓</div><div class="set-info"><div class="set-name">Serie 1 — 12 reps derecha + 12 izquierda</div><div class="set-reps">Rodilla totalmente estirada · Aprieta cuádriceps</div></div><div class="set-rest">40 seg</div></div>
+        <div class="set-row" onclick="toggleSet(this,'cnt-0-2',3,'c-0-2')"><div class="set-cb">✓</div><div class="set-info"><div class="set-name">Serie 2 — 12 reps derecha + 12 izquierda</div><div class="set-reps">Sube lento · Baja lento</div></div><div class="set-rest">40 seg</div></div>
+        <div class="set-row" onclick="toggleSet(this,'cnt-0-2',3,'c-0-2')"><div class="set-cb">✓</div><div class="set-info"><div class="set-name">Serie 3 — 12 reps derecha + 12 izquierda</div><div class="set-reps">Última serie</div></div><div class="set-rest">—</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 04 -->
+  <div class="exercise-card" id="c-0-3">
+    <div class="ex-top" onclick="toggleTip('tip-0-3')">
+      <div class="ex-num">04</div>
+      <div class="ex-info">
+        <div class="ex-name">Curl femoral con banda — Del curso</div>
+        <div class="ex-desc">Isquiotibiales · Flexores de rodilla · Ambas piernas juntas</div>
+        <div class="ex-badges"><span class="badge badge-curso">📚 DEL CURSO</span></div>
+        <button class="tip-toggle" onclick="event.stopPropagation();toggleTip('tip-0-3')">💡 Ver consejo técnico ▾</button>
+      </div>
+      <a class="btn-yt" href="https://youtu.be/M2r7mtymQ3Y" target="_blank" onclick="event.stopPropagation()">▶ YouTube</a>
+    </div>
+    <div class="ex-tip" id="tip-0-3">Tumbado boca abajo, banda anclada al frente en ambos tobillos. Flexiona las dos rodillas a la vez llevando los talones hacia los glúteos. <strong>Baja en 3 segundos</strong> — la fase de bajada es donde más se trabaja el isquiotibial. Las dos piernas se mueven al mismo tiempo.</div>
+    <div class="sets-tracker">
+      <div class="sets-header"><span class="sets-label">📋 Series</span><span class="sets-counter"><span id="cnt-0-3">0</span> / 3 completadas</span></div>
+      <div class="sets-list">
+        <div class="set-row" onclick="toggleSet(this,'cnt-0-3',3,'c-0-3')"><div class="set-cb">✓</div><div class="set-info"><div class="set-name">Serie 1 — 12 repeticiones (dos piernas juntas)</div><div class="set-reps">Baja en 3 seg · Sin balonear la cadera</div></div><div class="set-rest">45 seg</div></div>
+        <div class="set-row" onclick="toggleSet(this,'cnt-0-3',3,'c-0-3')"><div class="set-cb">✓</div><div class="set-info"><div class="set-name">Serie 2 — 12 repeticiones (dos piernas juntas)</div><div class="set-reps">Mismo ritmo</div></div><div class="set-rest">45 seg</div></div>
+        <div class="set-row" onclick="toggleSet(this,'cnt-0-3',3,'c-0-3')"><div class="set-cb">✓</div><div class="set-info"><div class="set-name">Serie 3 — 12 repeticiones (dos piernas juntas)</div><div class="set-reps">Última serie</div></div><div class="set-rest">—</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARDIO LISS LUNES -->
+  <div class="section-title">🔥 Cardio LISS — Quema de grasa (después de fuerza)</div>
+  <div class="cardio-block">
+    <div class="cardio-header">
+      <div class="cardio-icon">🚴</div>
+      <div>
+        <div class="cardio-title">Elíptica o Bici — Zona de quema de grasa</div>
+        <div class="cardio-sub">Ritmo constante · 65–70% frecuencia cardíaca máx · Puedes hablar pero con esfuerzo</div>
+      </div>
+      <div class="cardio-kcal">~180 kcal</div>
+    </div>
+    <div style="padding:0 16px 12px 16px">
+      <a class="btn-yt" href="https://youtu.be/WrXMqb1oxFg" target="_blank" style="display:inline-flex;margin-bottom:10px">▶ Ver video de cardio en YouTube</a>
+    </div>
+    <div class="cardio-steps">
+      <div class="cardio-step" onclick="toggleCardio(this)"><div class="cs-cb">✓</div><span class="cs-text">Bloque 1 — Ritmo moderado constante</span><span class="cs-time">10 min</span></div>
+      <div class="cardio-step" onclick="toggleCardio(this)"><div class="cs-cb">✓</div><span class="cs-text">Bloque 2 — Sube un poco la resistencia</span><span class="cs-time">10 min</span></div>
+      <div class="cardio-step" onclick="toggleCardio(this)"><div class="cs-cb">✓</div><span class="cs-text">Bloque 3 — Vuelve al ritmo inicial · Enfría</span><span class="cs-time">5 min</span></div>
+    </div>
+  </div>
+
+  <div class="day-done-wrap"><button class="btn-day-done" onclick="markDone(0)">🎉 ¡Lunes completado!</button></div>
+</div>
+
+<!-- ════════════════════════════ MARTES ════════════════════════════ -->
+<div class="day-panel" id="day1">
+  <div style="margin-bottom:18px">
+    <div class="day-title">MARTES — <span>CARDIO</span> INTENSO + CUÁDRICEPS</div>
+    <div class="day-meta"><span class="tag tag-orange">🔥 50–55 MIN</span><span class="tag tag-yellow">🎯 Cuádriceps · Vastus medialis · Grasa</span></div>
+  </div>
+  <div class="kcal-banner">
+    <div class="kcal-num">~420</div>
+    <div class="kcal-label"><strong>Calorías estimadas quemadas</strong>Cardio activo + fuerza · El día de mayor quema de la semana</div>
+  </div>
+  <div class="section-title">🌡️ Calentamiento — 10 min</div>
+  <div class="warmup-card"><div class="warmup-icon">🚴</div><div class="warmup-info"><div class="warmup-name">Bici estática o elíptica</div><div class="warmup-detail">10 min · Resistencia baja · Lubrica el cartílago antes de los ejercicios</div></div></div>
+  <div class="section-title">💪 Ejercicios</div>
+
+  <!-- 01 -->
+  <div class="exercise-card" id="c-1-0">
+    <div class="ex-top" onclick="toggleTip('tip-1-0')">
+      <div class="ex-num">01</div>
+      <div class="ex-info">
+        <div class="ex-name">Extensión de rodilla sentado con banda — Del curso</div>
+        <div class="ex-desc">Vastus medialis (estabilizador de rótula) · Cuádriceps</div>
+        <div class="ex-badges"><span class="badge badge-curso">📚 DEL CURSO</span><span class="badge badge-rodilla">🦵 Rótula</span></div>
+        <button class="tip-toggle" onclick="event.stopPropagation();toggleTip('tip-1-0')">💡 Ver consejo técnico ▾</button>
+      </div>
+      <a class="btn-yt" href="https://youtu.be/bIkhGPxOrTY" target="_blank" onclick="event.stopPropagation()">▶ YouTube</a>
+    </div>
+    <div class="ex-tip" id="tip-1-0">Sentado en una silla, banda en el tobillo anclada abajo. Extiende la pierna — <strong>aguanta 2 segundos con la pierna recta</strong>, luego baja en 3 segundos. Ese músculo en "gota" que notas activarse (vastus medialis) estabiliza la rótula directamente.</div>
+    <div class="sets-tracker">
+      <div class="sets-header"><span class="sets-label">📋 Series</span><span class="sets-counter"><span id="cnt-1-0">0</span> / 3 completadas</span></div>
+      <div class="sets-list">
+        <div class="set-row" onclick="toggleSet(this,'cnt-1-0',3,'c-1-0')"><div class="set-cb">✓</div><div class="set-info"><div class="set-name">Serie 1 — 15 reps por pierna</div><div class="set-reps">Aguanta 2 seg arriba · Baja 3 seg</div></div><div class="set-rest">40 seg</div></div>
+        <div class="set-row" onclick="toggleSet(this,'cnt-1-0',3,'c-1-0')"><div class="set-cb">✓</div><div class="set-info"><div class="set-name">Serie 2 — 15 reps por pierna</div><div class="set-reps">Mismo ritmo controlado</div></div><div class="set-rest">40 seg</div></div>
+        <div class="set-row" onclick="toggleSet(this,'cnt-1-0',3,'c-1-0')"><div class="set-cb">✓</div><div class="set-info"><div class="set-name">Serie 3 — 15 reps por pierna</div><div class="set-reps">Última serie</div></div><div class="set-rest">—</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 02 -->
+  <div class="exercise-card" id="c-1-1">
+    <div class="ex-top" onclick="toggleTip('tip-1-1')">
+      <div class="ex-num">02</div>
+      <div class="ex-info">
+        <div class="ex-name">Curl femoral con banda — Del curso</div>
+        <div class="ex-desc">Isquiotibiales · Flexores de rodilla · Boca abajo</div>
+        <div class="ex-badges"><span class="badge badge-curso">📚 DEL CURSO</span><span class="badge badge-rodilla">🦵 Seguro rodilla</span></div>
+        <button class="tip-toggle" onclick="event.stopPropagation();toggleTip('tip-1-1')">💡 Ver consejo técnico ▾</button>
+      </div>
+      <a class="btn-yt" href="https://youtu.be/tJErD8w4yDE" target="_blank" onclick="event.stopPropagation()">▶ YouTube</a>
+    </div>
+    <div class="ex-tip" id="tip-1-1">Tumbado boca abajo, banda anclada al frente en los tobillos. Flexiona las rodillas llevando los talones hacia los glúteos. <strong>Baja en 3 segundos</strong> — la fase de bajada es donde más trabajan los isquiotibiales. Cadera pegada al suelo durante todo el movimiento.</div>
+    <div class="sets-tracker">
+      <div class="sets-header"><span class="sets-label">📋 Series</span><span class="sets-counter"><span id="cnt-1-1">0</span> / 3 completadas</span></div>
+      <div class="sets-list">
+        <div class="set-row" onclick="toggleSet(this,'cnt-1-1',3,'c-1-1')"><div class="set-cb">✓</div><div class="set-info"><div class="set-name">Serie 1 — 12 repeticiones</div><div class="set-reps">Baja 3 seg · Cadera en el suelo</div></div><div class="set-rest">45 seg</div></div>
+        <div class="set-row" onclick="toggleSet(this,'cnt-1-1',3,'c-1-1')"><div class="set-cb">✓</div><div class="set-info"><div class="set-name">Serie 2 — 12 repeticiones</div><div class="set-reps">Mismo ritmo controlado</div></div><div class="set-rest">45 seg</div></div>
+        <div class="set-row" onclick="toggleSet(this,'cnt-1-1',3,'c-1-1')"><div class="set-cb">✓</div><div class="set-info"><div class="set-name">Serie 3 — 12 repeticiones</div><div class="set-reps">Última serie</div></div><div class="set-rest">—</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 03 -->
+  <div class="exercise-card" id="c-1-2">
+    <div class="ex-top" onclick="toggleTip('tip-1-2')">
+      <div class="ex-num">03</div>
+      <div class="ex-info">
+        <div class="ex-name">Sentadilla con miniband en rodillas</div>
+        <div class="ex-desc">Glúteo medio + cuádriceps · Previene colapso de rodillas</div>
+        <div class="ex-badges"><span class="badge badge-nuevo">🆕 NUEVO</span></div>
+        <button class="tip-toggle" onclick="event.stopPropagation();toggleTip('tip-1-2')">💡 Ver consejo técnico ▾</button>
+      </div>
+      <a class="btn-yt" href="https://youtu.be/o-x_Svr3wK8?t=318" target="_blank" onclick="event.stopPropagation()">▶ YouTube</a>
+    </div>
+    <div class="ex-tip" id="tip-1-2">La miniband en las rodillas te <strong>obliga a empujar hacia afuera durante toda la sentadilla</strong>. Esto activa el glúteo medio y evita que las rodillas colapsen hacia adentro — el movimiento más dañino para el menisco. Sin peso adicional al principio. El video empieza en el minuto 5:18 donde muestra la variante bilateral.</div>
+    <div class="sets-tracker">
+      <div class="sets-header"><span class="sets-label">📋 Series</span><span class="sets-counter"><span id="cnt-1-2">0</span> / 3 completadas</span></div>
+      <div class="sets-list">
+        <div class="set-row" onclick="toggleSet(this,'cnt-1-2',3,'c-1-2')"><div class="set-cb">✓</div><div class="set-info"><div class="set-name">Serie 1 — 12 repeticiones</div><div class="set-reps">Empuja rodillas hacia afuera todo el tiempo</div></div><div class="set-rest">50 seg</div></div>
+        <div class="set-row" onclick="toggleSet(this,'cnt-1-2',3,'c-1-2')"><div class="set-cb">✓</div><div class="set-info"><div class="set-name">Serie 2 — 12 repeticiones</div><div class="set-reps">Mantén la tensión en la banda</div></div><div class="set-rest">50 seg</div></div>
+        <div class="set-row" onclick="toggleSet(this,'cnt-1-2',3,'c-1-2')"><div class="set-cb">✓</div><div class="set-info"><div class="set-name">Serie 3 — 12 repeticiones</div><div class="set-reps">Última serie</div></div><div class="set-rest">—</div></div>
+      </div>
+    </div>
+  </div>
+  <!-- CARDIO MARTES -->
+  <div class="section-title">🔥 Cardio — Quema de grasa (cierre del día)</div>
+  <div class="cardio-block">
+    <div class="cardio-header">
+      <div class="cardio-icon">🚴</div>
+      <div>
+        <div class="cardio-title">Bici estática o elíptica — 15 min</div>
+        <div class="cardio-sub">La bici lubrica el cartílago · Resistencia baja-media · Ritmo constante</div>
+      </div>
+      <div class="cardio-kcal">~150 kcal</div>
+    </div>
+    <div style="padding:0 16px 12px 16px">
+      <a class="btn-yt" href="https://youtu.be/zY88LUMnIyg" target="_blank" style="display:inline-flex">▶ Ver video de cardio en YouTube</a>
+    </div>
+    <div class="cardio-steps">
+      <div class="cardio-step" onclick="toggleCardio(this)"><div class="cs-cb">✓</div><span class="cs-text">Bloque 1 — Ritmo suave · Cadencia cómoda</span><span class="cs-time">5 min</span></div>
+      <div class="cardio-step" onclick="toggleCardio(this)"><div class="cs-cb">✓</div><span class="cs-text">Bloque 2 — Sube un poco la resistencia</span><span class="cs-time">7 min</span></div>
+      <div class="cardio-step" onclick="toggleCardio(this)"><div class="cs-cb">✓</div><span class="cs-text">Bloque 3 — Enfría · Ritmo suave</span><span class="cs-time">3 min</span></div>
+    </div>
+  </div>
+
+  <div class="day-done-wrap"><button class="btn-day-done" onclick="markDone(1)">🎉 ¡Martes completado!</button></div>
+</div>
+
+<!-- ════════════════════════════ MIÉRCOLES ════════════════════════════ -->
+<div class="day-panel" id="day2">
+  <div style="margin-bottom:18px">
+    <div class="day-title">MIÉRCOLES — <span>QUEMA</span> DE GRASA</div>
+    <div class="day-meta">
+      <span class="tag tag-orange">🔥 45–50 MIN</span>
+      <span class="tag tag-yellow">🎯 Cardio metabólico · Circuito bajo impacto</span>
+      <span class="tag tag-green">✅ Sin impacto en rodillas</span>
+    </div>
+  </div>
+
+  <div class="kcal-banner">
+    <div class="kcal-num">~500</div>
+    <div class="kcal-label"><strong>Calorías estimadas quemadas</strong>El día de mayor quema de la semana · Efecto EPOC activo 24 hrs después</div>
+  </div>
+
+  <div class="safety-box" style="color:#a0c4ff;background:rgba(80,160,255,.08);border-color:rgba(80,160,255,.25)"><strong>💡 ¿Por qué este día es especial?</strong> Hoy hacemos <strong>cardio metabólico</strong> — ejercicios encadenados con poco descanso que mantienen el ritmo cardíaco elevado. Esto quema mucho más que el cardio estático y el cuerpo sigue quemando grasa hasta 24 horas después. Todo bajo impacto para proteger los meniscos.</div>
+
+  <div class="section-title">🌡️ Calentamiento — 10 min</div>
+  <div class="warmup-card"><div class="warmup-icon">🚴</div><div class="warmup-info"><div class="warmup-name">Bici o elíptica</div><div class="warmup-detail">10 min · Resistencia baja · Prepara las rodillas antes del circuito</div></div></div>
+
+  <div class="section-title">🔥 Circuito 1 — Tren inferior (3 rondas)</div>
+
+  <div class="exercise-card" id="c-2-0">
+    <div class="ex-top" onclick="toggleTip('tip-2-0')">
+      <div class="ex-num">A</div>
+      <div class="ex-info">
+        <div class="ex-name">Sentadilla parcial con banda — 45 seg sin parar</div>
+        <div class="ex-desc">Cuádriceps · Glúteos · Ritmo cardíaco elevado</div>
+        <div class="ex-badges"><span class="badge badge-nuevo">🔥 METABÓLICO</span><span class="badge badge-rodilla">🦵 60–70° máx</span></div>
+        <button class="tip-toggle" onclick="event.stopPropagation();toggleTip('tip-2-0')">💡 Consejo ▾</button>
+      </div>
+      <a class="btn-yt" href="https://youtu.be/kVNj8kP0xYk" target="_blank" onclick="event.stopPropagation()">▶ YouTube</a>
+    </div>
+    <div class="ex-tip" id="tip-2-0">Movimiento continuo durante 45 segundos — no es fuerza, es resistencia. Velocidad moderada, siempre 60–70° de profundidad máximo. El ritmo cardíaco elevado sostenido es lo que quema la grasa.</div>
+    <div class="sets-tracker">
+      <div class="sets-header"><span class="sets-label">📋 Rondas</span><span class="sets-counter"><span id="cnt-2-0">0</span> / 3 completadas</span></div>
+      <div class="sets-list">
+        <div class="set-row" onclick="toggleSet(this,'cnt-2-0',3,'c-2-0')"><div class="set-cb">✓</div><div class="set-info"><div class="set-name">Ronda 1 — 45 seg continuos</div><div class="set-reps">Ritmo moderado · Sin parar</div></div><div class="set-rest">30 seg</div></div>
+        <div class="set-row" onclick="toggleSet(this,'cnt-2-0',3,'c-2-0')"><div class="set-cb">✓</div><div class="set-info"><div class="set-name">Ronda 2 — 45 seg continuos</div><div class="set-reps">Mantén el ritmo</div></div><div class="set-rest">30 seg</div></div>
+        <div class="set-row" onclick="toggleSet(this,'cnt-2-0',3,'c-2-0')"><div class="set-cb">✓</div><div class="set-info"><div class="set-name">Ronda 3 — 45 seg continuos</div><div class="set-reps">Todo lo que puedas · 60 seg descanso después</div></div><div class="set-rest">60 seg</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="exercise-card" id="c-2-1">
+    <div class="ex-top" onclick="toggleTip('tip-2-1')">
+      <div class="ex-num">B</div>
+      <div class="ex-info">
+        <div class="ex-name">Monster walk rápido con banda — 45 seg</div>
+        <div class="ex-desc">Glúteo medio · Cardio lateral · Sin impacto en rodilla</div>
+        <div class="ex-badges"><span class="badge badge-nuevo">🔥 METABÓLICO</span></div>
+        <button class="tip-toggle" onclick="event.stopPropagation();toggleTip('tip-2-1')">💡 Consejo ▾</button>
+      </div>
+      <a class="btn-yt" href="https://youtu.be/tJErD8w4yDE" target="_blank" onclick="event.stopPropagation()">▶ YouTube</a>
+    </div>
+    <div class="ex-tip" id="tip-2-1">El mismo monster walk del curso pero más rápido — 15 pasos derecha, 15 izquierda, sin parar durante 45 segundos. La velocidad aumenta mucho el gasto calórico. Mantén la semisquatilla todo el tiempo.</div>
+    <div class="sets-tracker">
+      <div class="sets-header"><span class="sets-label">📋 Rondas</span><span class="sets-counter"><span id="cnt-2-1">0</span> / 3 completadas</span></div>
+      <div class="sets-list">
+        <div class="set-row" onclick="toggleSet(this,'cnt-2-1',3,'c-2-1')"><div class="set-cb">✓</div><div class="set-info"><div class="set-name">Ronda 1 — 45 seg continuos</div><div class="set-reps">15 pasos der + 15 izq sin parar</div></div><div class="set-rest">30 seg</div></div>
+        <div class="set-row" onclick="toggleSet(this,'cnt-2-1',3,'c-2-1')"><div class="set-cb">✓</div><div class="set-info"><div class="set-name">Ronda 2 — 45 seg continuos</div><div class="set-reps">Mantén el ritmo</div></div><div class="set-rest">30 seg</div></div>
+        <div class="set-row" onclick="toggleSet(this,'cnt-2-1',3,'c-2-1')"><div class="set-cb">✓</div><div class="set-info"><div class="set-name">Ronda 3 — 45 seg continuos</div><div class="set-reps">Última ronda · 60 seg descanso</div></div><div class="set-rest">60 seg</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="exercise-card" id="c-2-2">
+    <div class="ex-top" onclick="toggleTip('tip-2-2')">
+      <div class="ex-num">C</div>
+      <div class="ex-info">
+        <div class="ex-name">Puente de glúteo rápido — 45 seg</div>
+        <div class="ex-desc">Glúteo mayor · Alta frecuencia cardíaca · Cero presión en rodilla</div>
+        <div class="ex-badges"><span class="badge badge-nuevo">🔥 METABÓLICO</span><span class="badge badge-rodilla">🦵 Máxima seguridad</span></div>
+        <button class="tip-toggle" onclick="event.stopPropagation();toggleTip('tip-2-2')">💡 Consejo ▾</button>
+      </div>
+      <a class="btn-yt" href="https://youtu.be/SPTBzZdINlg" target="_blank" onclick="event.stopPropagation()">▶ YouTube</a>
+    </div>
+    <div class="ex-tip" id="tip-2-2">El puente a 1 segundo arriba y 1 segundo abajo — mucho más rápido que en los días de fuerza. Aquí el objetivo es volumen de trabajo, no tempo lento. Mantén la miniband. Es el ejercicio más seguro para la rodilla de todo el circuito.</div>
+    <div class="sets-tracker">
+      <div class="sets-header"><span class="sets-label">📋 Rondas</span><span class="sets-counter"><span id="cnt-2-2">0</span> / 3 completadas</span></div>
+      <div class="sets-list">
+        <div class="set-row" onclick="toggleSet(this,'cnt-2-2',3,'c-2-2')"><div class="set-cb">✓</div><div class="set-info"><div class="set-name">Ronda 1 — 45 seg continuos</div><div class="set-reps">1 seg arriba · 1 seg abajo · Sin parar</div></div><div class="set-rest">30 seg</div></div>
+        <div class="set-row" onclick="toggleSet(this,'cnt-2-2',3,'c-2-2')"><div class="set-cb">✓</div><div class="set-info"><div class="set-name">Ronda 2 — 45 seg continuos</div><div class="set-reps">Aprieta glúteos arriba</div></div><div class="set-rest">30 seg</div></div>
+        <div class="set-row" onclick="toggleSet(this,'cnt-2-2',3,'c-2-2')"><div class="set-cb">✓</div><div class="set-info"><div class="set-name">Ronda 3 — 45 seg continuos</div><div class="set-reps">Fin circuito 1 · 90 seg descanso</div></div><div class="set-rest">90 seg</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title">🔥 Bloque central — Intervalos en elíptica o bici</div>
+  <div class="cardio-block">
+    <div class="cardio-header">
+      <div class="cardio-icon">⚡</div>
+      <div>
+        <div class="cardio-title">HIIT suave · 1 min fuerte — 2 min suave</div>
+        <div class="cardio-sub">Sin impacto · La elíptica es ideal para meniscos · 4 intervalos</div>
+      </div>
+      <div class="cardio-kcal">~200 kcal</div>
+    </div>
+    <div style="padding:0 16px 12px 16px">
+      <a class="btn-yt" href="https://youtu.be/LrJtYXp7IIg" target="_blank" style="display:inline-flex">▶ Ver video de cardio en YouTube</a>
+    </div>
+    <div class="cardio-steps">
+      <div class="cardio-step" onclick="toggleCardio(this)"><div class="cs-cb">✓</div><span class="cs-text">Intervalo 1 — 1 min fuerte + 2 min suave</span><span class="cs-time">3 min</span></div>
+      <div class="cardio-step" onclick="toggleCardio(this)"><div class="cs-cb">✓</div><span class="cs-text">Intervalo 2 — 1 min fuerte + 2 min suave</span><span class="cs-time">3 min</span></div>
+      <div class="cardio-step" onclick="toggleCardio(this)"><div class="cs-cb">✓</div><span class="cs-text">Intervalo 3 — 1 min fuerte + 2 min suave</span><span class="cs-time">3 min</span></div>
+      <div class="cardio-step" onclick="toggleCardio(this)"><div class="cs-cb">✓</div><span class="cs-text">Intervalo 4 — 1 min fuerte + 2 min suave</span><span class="cs-time">3 min</span></div>
+    </div>
+  </div>
+
+  <div class="section-title">🔥 Circuito 2 — Cierre metabólico (2 rondas)</div>
+
+  <div class="exercise-card" id="c-2-3">
+    <div class="ex-top" onclick="toggleTip('tip-2-3')">
+      <div class="ex-num">D</div>
+      <div class="ex-info">
+        <div class="ex-name">Patada trasera con banda — 30 seg por pierna</div>
+        <div class="ex-desc">Glúteo mayor · Resistencia muscular · Alto volumen</div>
+        <div class="ex-badges"><span class="badge badge-curso">📚 DEL CURSO</span><span class="badge badge-nuevo">🔥 METABÓLICO</span></div>
+        <button class="tip-toggle" onclick="event.stopPropagation();toggleTip('tip-2-3')">💡 Consejo ▾</button>
+      </div>
+      <a class="btn-yt" href="https://youtu.be/_XGt2z2lOjA" target="_blank" onclick="event.stopPropagation()">▶ YouTube</a>
+    </div>
+    <div class="ex-tip" id="tip-2-3">30 segundos continuos por cada pierna sin parar. El volumen alto con poco descanso genera el efecto metabólico. Mantén el tronco quieto — si la espalda se arquea, reduce el rango.</div>
+    <div class="sets-tracker">
+      <div class="sets-header"><span class="sets-label">📋 Rondas</span><span class="sets-counter"><span id="cnt-2-3">0</span> / 2 completadas</span></div>
+      <div class="sets-list">
+        <div class="set-row" onclick="toggleSet(this,'cnt-2-3',2,'c-2-3')"><div class="set-cb">✓</div><div class="set-info"><div class="set-name">Ronda 1 — 30 seg derecha + 30 seg izquierda</div><div class="set-reps">Continuo · Tronco quieto</div></div><div class="set-rest">30 seg</div></div>
+        <div class="set-row" onclick="toggleSet(this,'cnt-2-3',2,'c-2-3')"><div class="set-cb">✓</div><div class="set-info"><div class="set-name">Ronda 2 — 30 seg derecha + 30 seg izquierda</div><div class="set-reps">Última ronda del día 🔥</div></div><div class="set-rest">—</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARDIO CIERRE MIÉRCOLES -->
+  <div class="section-title">🔥 Cardio — Calentamiento y cierre (después del circuito)</div>
+  <div class="cardio-block">
+    <div class="cardio-header">
+      <div class="cardio-icon">🚴</div>
+      <div>
+        <div class="cardio-title">Bici o elíptica — 10 min</div>
+        <div class="cardio-sub">Ritmo progresivo · Cierra la sesión quemando las últimas calorías</div>
+      </div>
+      <div class="cardio-kcal">~100 kcal</div>
+    </div>
+    <div class="cardio-steps">
+      <div class="cardio-step" onclick="toggleCardio(this)"><div class="cs-cb">✓</div><span class="cs-text">Bloque 1 — Ritmo suave</span><span class="cs-time">5 min</span></div>
+      <div class="cardio-step" onclick="toggleCardio(this)"><div class="cs-cb">✓</div><span class="cs-text">Bloque 2 — Sube la intensidad · Cierre fuerte</span><span class="cs-time">5 min</span></div>
+    </div>
+  </div>
+
+  <div class="day-done-wrap"><button class="btn-day-done" onclick="markDone(2)">🔥 ¡Miércoles completado!</button></div>
+</div>
+
+<!-- ════════════════════════════ JUEVES ════════════════════════════ -->
+<div class="day-panel" id="day3">
+  <div style="margin-bottom:18px">
+    <div class="day-title">JUEVES — <span>ABDUCTORES</span> + CARDIO LISS</div>
+    <div class="day-meta"><span class="tag tag-orange">🔥 50 MIN</span><span class="tag tag-yellow">🎯 Glúteo medio · Abductores</span><span class="tag tag-green">✅ Máxima protección de rodilla</span></div>
+  </div>
+  <div class="kcal-banner">
+    <div class="kcal-num">~360</div>
+    <div class="kcal-label"><strong>Calorías estimadas quemadas</strong>Fuerza de glúteo + cardio LISS final</div>
+  </div>
+  <div class="section-title">🌡️ Calentamiento — 5 min</div>
+  <div class="warmup-card"><div class="warmup-icon">🚶</div><div class="warmup-info"><div class="warmup-name">Caminata suave o elíptica</div><div class="warmup-detail">5 min · Ritmo cómodo para activar la circulación</div></div></div>
+  <div class="section-title">💪 Ejercicios</div>
+
+  <!-- 01 -->
+  <div class="exercise-card" id="c-3-0">
+    <div class="ex-top" onclick="toggleTip('tip-3-0')">
+      <div class="ex-num">01</div>
+      <div class="ex-info">
+        <div class="ex-name">Monster walk lateral con banda — Del curso</div>
+        <div class="ex-desc">Glúteo medio · Estabilización de rodilla durante el paso</div>
+        <div class="ex-badges"><span class="badge badge-curso">📚 DEL CURSO</span></div>
+        <button class="tip-toggle" onclick="event.stopPropagation();toggleTip('tip-3-0')">💡 Ver consejo técnico ▾</button>
+      </div>
+      <a class="btn-yt" href="https://youtu.be/tJErD8w4yDE" target="_blank" onclick="event.stopPropagation()">▶ YouTube</a>
+    </div>
+    <div class="ex-tip" id="tip-3-0">Miniband en tobillos o rodillas. Posición de semisquatilla. Camina de lado dando pasos amplios — <strong>no juntes del todo los pies</strong> para mantener tensión en la banda siempre. 20 pasos a la derecha + 20 a la izquierda = 1 serie.</div>
+    <div class="sets-tracker">
+      <div class="sets-header"><span class="sets-label">📋 Series</span><span class="sets-counter"><span id="cnt-3-0">0</span> / 3 completadas</span></div>
+      <div class="sets-list">
+        <div class="set-row" onclick="toggleSet(this,'cnt-3-0',3,'c-3-0')"><div class="set-cb">✓</div><div class="set-info"><div class="set-name">Serie 1 — 20 pasos derecha + 20 pasos izquierda</div><div class="set-reps">Semisquatilla · No juntar pies del todo</div></div><div class="set-rest">45 seg</div></div>
+        <div class="set-row" onclick="toggleSet(this,'cnt-3-0',3,'c-3-0')"><div class="set-cb">✓</div><div class="set-info"><div class="set-name">Serie 2 — 20 pasos derecha + 20 pasos izquierda</div><div class="set-reps">Mantén la posición agachada</div></div><div class="set-rest">45 seg</div></div>
+        <div class="set-row" onclick="toggleSet(this,'cnt-3-0',3,'c-3-0')"><div class="set-cb">✓</div><div class="set-info"><div class="set-name">Serie 3 — 20 pasos derecha + 20 pasos izquierda</div><div class="set-reps">Última serie</div></div><div class="set-rest">—</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 02 -->
+  <div class="exercise-card" id="c-3-1">
+    <div class="ex-top" onclick="toggleTip('tip-3-1')">
+      <div class="ex-num">02</div>
+      <div class="ex-info">
+        <div class="ex-name">Abducción de cadera de pie con banda — Del curso</div>
+        <div class="ex-desc">Glúteo medio · Abductores · Estabilidad lateral</div>
+        <div class="ex-badges"><span class="badge badge-curso">📚 DEL CURSO</span></div>
+        <button class="tip-toggle" onclick="event.stopPropagation();toggleTip('tip-3-1')">💡 Ver consejo técnico ▾</button>
+      </div>
+      <a class="btn-yt" href="https://youtu.be/bIkhGPxOrTY" target="_blank" onclick="event.stopPropagation()">▶ YouTube</a>
+    </div>
+    <div class="ex-tip" id="tip-3-1">De pie, banda en los tobillos. Apóyate en la pared con una mano. Abre una pierna hacia el lado manteniendo el pie en flexión. <strong>La pierna de apoyo no debe doblarse</strong>. Controla la vuelta en 2 segundos.</div>
+    <div class="sets-tracker">
+      <div class="sets-header"><span class="sets-label">📋 Series</span><span class="sets-counter"><span id="cnt-3-1">0</span> / 3 completadas</span></div>
+      <div class="sets-list">
+        <div class="set-row" onclick="toggleSet(this,'cnt-3-1',3,'c-3-1')"><div class="set-cb">✓</div><div class="set-info"><div class="set-name">Serie 1 — 12 reps derecha + 12 reps izquierda</div><div class="set-reps">Tronco recto · Pierna de apoyo firme</div></div><div class="set-rest">40 seg</div></div>
+        <div class="set-row" onclick="toggleSet(this,'cnt-3-1',3,'c-3-1')"><div class="set-cb">✓</div><div class="set-info"><div class="set-name">Serie 2 — 12 reps derecha + 12 reps izquierda</div><div class="set-reps">Vuelta controlada 2 seg</div></div><div class="set-rest">40 seg</div></div>
+        <div class="set-row" onclick="toggleSet(this,'cnt-3-1',3,'c-3-1')"><div class="set-cb">✓</div><div class="set-info"><div class="set-name">Serie 3 — 12 reps derecha + 12 reps izquierda</div><div class="set-reps">Última serie</div></div><div class="set-rest">—</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 03 -->
+  <div class="exercise-card" id="c-3-2">
+    <div class="ex-top" onclick="toggleTip('tip-3-2')">
+      <div class="ex-num">03</div>
+      <div class="ex-info">
+        <div class="ex-name">Patada trasera de pie con banda</div>
+        <div class="ex-desc">Glúteo mayor · Extensión de cadera pura · Sin doblar rodilla</div>
+        <div class="ex-badges"><span class="badge badge-nuevo">🆕 NUEVO</span><span class="badge badge-rodilla">🦵 Solo cadera</span></div>
+        <button class="tip-toggle" onclick="event.stopPropagation();toggleTip('tip-3-2')">💡 Ver consejo técnico ▾</button>
+      </div>
+      <a class="btn-yt" href="https://youtu.be/_XGt2z2lOjA" target="_blank" onclick="event.stopPropagation()">▶ YouTube</a>
+    </div>
+    <div class="ex-tip" id="tip-3-2">Ancla la banda a algo fijo cerca del suelo. Colócala en el tobillo. Apóyate en la pared. Lleva la pierna hacia atrás manteniendo la rodilla casi recta — <strong>el movimiento viene de la cadera, no de la rodilla</strong>. Aprieta el glúteo 1 segundo en la posición de arriba.</div>
+    <div class="sets-tracker">
+      <div class="sets-header"><span class="sets-label">📋 Series</span><span class="sets-counter"><span id="cnt-3-2">0</span> / 3 completadas</span></div>
+      <div class="sets-list">
+        <div class="set-row" onclick="toggleSet(this,'cnt-3-2',3,'c-3-2')"><div class="set-cb">✓</div><div class="set-info"><div class="set-name">Serie 1 — 15 reps derecha + 15 izquierda</div><div class="set-reps">Aprieta glúteo 1 seg arriba</div></div><div class="set-rest">40 seg</div></div>
+        <div class="set-row" onclick="toggleSet(this,'cnt-3-2',3,'c-3-2')"><div class="set-cb">✓</div><div class="set-info"><div class="set-name">Serie 2 — 15 reps derecha + 15 izquierda</div><div class="set-reps">Tronco quieto · Solo la cadera se mueve</div></div><div class="set-rest">40 seg</div></div>
+        <div class="set-row" onclick="toggleSet(this,'cnt-3-2',3,'c-3-2')"><div class="set-cb">✓</div><div class="set-info"><div class="set-name">Serie 3 — 15 reps derecha + 15 izquierda</div><div class="set-reps">Última serie</div></div><div class="set-rest">—</div></div>
+      </div>
+    </div>
+  </div>
+  <!-- CARDIO LISS JUEVES -->
+  <div class="section-title">🔥 Cardio LISS — Quema de grasa (cierre del día)</div>
+  <div class="cardio-block">
+    <div class="cardio-header">
+      <div class="cardio-icon">🚴</div>
+      <div>
+        <div class="cardio-title">Bici o elíptica — Zona fat-burn</div>
+        <div class="cardio-sub">65–70% frecuencia cardíaca · Ritmo constante · Conversación posible</div>
+      </div>
+      <div class="cardio-kcal">~160 kcal</div>
+    </div>
+    <div style="padding:0 16px 12px 16px">
+      <a class="btn-yt" href="https://youtu.be/fNHE1UM6WBQ" target="_blank" style="display:inline-flex">▶ Ver video de cardio en YouTube</a>
+    </div>
+    <div class="cardio-steps">
+      <div class="cardio-step" onclick="toggleCardio(this)"><div class="cs-cb">✓</div><span class="cs-text">Bloque 1 — Ritmo moderado constante</span><span class="cs-time">8 min</span></div>
+      <div class="cardio-step" onclick="toggleCardio(this)"><div class="cs-cb">✓</div><span class="cs-text">Bloque 2 — Sube la resistencia un poco</span><span class="cs-time">7 min</span></div>
+    </div>
+  </div>
+
+  <div class="day-done-wrap"><button class="btn-day-done" onclick="markDone(3)">🎉 ¡Jueves completado!</button></div>
+</div>
+
+<!-- ════════════════════════════ VIERNES ════════════════════════════ -->
+<div class="day-panel" id="day4">
+  <div style="margin-bottom:18px">
+    <div class="day-title">VIERNES — <span>SESIÓN</span> COMPLETA + CARDIO</div>
+    <div class="day-meta"><span class="tag tag-orange">🔥 55–60 MIN</span><span class="tag tag-yellow">🎯 Todo integrado · Máxima quema semanal</span></div>
+  </div>
+  <div class="kcal-banner">
+    <div class="kcal-num">~450</div>
+    <div class="kcal-label"><strong>Calorías estimadas quemadas</strong>Sesión completa + cardio de cierre · El mejor final de semana</div>
+  </div>
+  <div class="section-title">🌡️ Calentamiento — 10 min</div>
+  <div class="warmup-card"><div class="warmup-icon">🏃</div><div class="warmup-info"><div class="warmup-name">Elíptica o bici</div><div class="warmup-detail">10 min · Resistencia baja · Prepara bien las rodillas para la sesión completa</div></div></div>
+  <div class="section-title">💪 Ejercicios — Los mejores de la semana juntos</div>
+
+  <!-- 01 -->
+  <div class="exercise-card" id="c-4-0">
+    <div class="ex-top" onclick="toggleTip('tip-4-0')">
+      <div class="ex-num">01</div>
+      <div class="ex-info">
+        <div class="ex-name">Puente de glúteo — Versión lenta (tempo)</div>
+        <div class="ex-desc">Hoy: 2 seg subiendo · 1 seg arriba · 3 seg bajando</div>
+        <div class="ex-badges"><span class="badge badge-rodilla">🦵 Cadena posterior</span></div>
+        <button class="tip-toggle" onclick="event.stopPropagation();toggleTip('tip-4-0')">💡 Ver consejo ▾</button>
+      </div>
+      <a class="btn-yt" href="https://youtu.be/4BBkw3_QnqQ?t=360" target="_blank" onclick="event.stopPropagation()">▶ YouTube</a>
+    </div>
+    <div class="ex-tip" id="tip-4-0">Ya conoces bien este ejercicio. Hoy hazlo <strong>más lento y controlado que siempre</strong>: 2 seg subiendo, 1 aguantando arriba, 3 bajando. La calidad siempre importa más que la cantidad. Si lo dominas perfectamente, la semana que viene prueba la versión unilateral.</div>
+    <div class="sets-tracker">
+      <div class="sets-header"><span class="sets-label">📋 Series</span><span class="sets-counter"><span id="cnt-4-0">0</span> / 3 completadas</span></div>
+      <div class="sets-list">
+        <div class="set-row" onclick="toggleSet(this,'cnt-4-0',3,'c-4-0')"><div class="set-cb">✓</div><div class="set-info"><div class="set-name">Serie 1 — 15 repeticiones (tempo lento)</div><div class="set-reps">2 seg subir · 1 seg arriba · 3 seg bajar</div></div><div class="set-rest">45 seg</div></div>
+        <div class="set-row" onclick="toggleSet(this,'cnt-4-0',3,'c-4-0')"><div class="set-cb">✓</div><div class="set-info"><div class="set-name">Serie 2 — 15 repeticiones (tempo lento)</div><div class="set-reps">Mismo tempo · No aceleres</div></div><div class="set-rest">45 seg</div></div>
+        <div class="set-row" onclick="toggleSet(this,'cnt-4-0',3,'c-4-0')"><div class="set-cb">✓</div><div class="set-info"><div class="set-name">Serie 3 — 15 repeticiones (tempo lento)</div><div class="set-reps">Última serie de la semana</div></div><div class="set-rest">—</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 02 -->
+  <div class="exercise-card" id="c-4-1">
+    <div class="ex-top" onclick="toggleTip('tip-4-1')">
+      <div class="ex-num">02</div>
+      <div class="ex-info">
+        <div class="ex-name">Monster walk — Progresión</div>
+        <div class="ex-desc">Hoy intenta bajar un poco más si lo sientes bien</div>
+        <div class="ex-badges"><span class="badge badge-curso">📚 DEL CURSO</span></div>
+        <button class="tip-toggle" onclick="event.stopPropagation();toggleTip('tip-4-1')">💡 Ver consejo ▾</button>
+      </div>
+      <a class="btn-yt" href="https://youtu.be/tJErD8w4yDE" target="_blank" onclick="event.stopPropagation()">▶ YouTube</a>
+    </div>
+    <div class="ex-tip" id="tip-4-1">Si no sientes molestia, intenta bajar un poco más en la semisquatilla. No más que los 70°, pero si puedes mantener la posición más agachada, el glúteo medio trabaja con mayor intensidad durante el desplazamiento lateral.</div>
+    <div class="sets-tracker">
+      <div class="sets-header"><span class="sets-label">📋 Series</span><span class="sets-counter"><span id="cnt-4-1">0</span> / 3 completadas</span></div>
+      <div class="sets-list">
+        <div class="set-row" onclick="toggleSet(this,'cnt-4-1',3,'c-4-1')"><div class="set-cb">✓</div><div class="set-info"><div class="set-name">Serie 1 — 20 pasos derecha + 20 izquierda</div><div class="set-reps">Un poco más abajo si puedes</div></div><div class="set-rest">45 seg</div></div>
+        <div class="set-row" onclick="toggleSet(this,'cnt-4-1',3,'c-4-1')"><div class="set-cb">✓</div><div class="set-info"><div class="set-name">Serie 2 — 20 pasos derecha + 20 izquierda</div><div class="set-reps">Tensión constante en la banda</div></div><div class="set-rest">45 seg</div></div>
+        <div class="set-row" onclick="toggleSet(this,'cnt-4-1',3,'c-4-1')"><div class="set-cb">✓</div><div class="set-info"><div class="set-name">Serie 3 — 20 pasos derecha + 20 izquierda</div><div class="set-reps">Última serie</div></div><div class="set-rest">—</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 03 -->
+  <div class="exercise-card" id="c-4-2">
+    <div class="ex-top" onclick="toggleTip('tip-4-2')">
+      <div class="ex-num">03</div>
+      <div class="ex-info">
+        <div class="ex-name">Peso muerto con mancuernas — Sube el peso</div>
+        <div class="ex-desc">Si esta semana lo dominaste bien, sube 1–2 kg hoy</div>
+        <div class="ex-badges"><span class="badge badge-nuevo">🆕 PROGRESIÓN</span></div>
+        <button class="tip-toggle" onclick="event.stopPropagation();toggleTip('tip-4-2')">💡 Ver consejo ▾</button>
+      </div>
+      <a class="btn-yt" href="https://youtu.be/M2r7mtymQ3Y" target="_blank" onclick="event.stopPropagation()">▶ YouTube</a>
+    </div>
+    <div class="ex-tip" id="tip-4-2">Si el miércoles lo hiciste sin problema, <strong>sube 1–2 kg en las mancuernas</strong>. La progresión de carga es exactamente lo que hace que el músculo se fortalezca semana a semana. Si sientes que aún no estás listo, mantén el mismo peso — no hay prisa.</div>
+    <div class="sets-tracker">
+      <div class="sets-header"><span class="sets-label">📋 Series</span><span class="sets-counter"><span id="cnt-4-2">0</span> / 3 completadas</span></div>
+      <div class="sets-list">
+        <div class="set-row" onclick="toggleSet(this,'cnt-4-2',3,'c-4-2')"><div class="set-cb">✓</div><div class="set-info"><div class="set-name">Serie 1 — 12 repeticiones</div><div class="set-reps">Espalda recta · Rodillas fijas</div></div><div class="set-rest">60 seg</div></div>
+        <div class="set-row" onclick="toggleSet(this,'cnt-4-2',3,'c-4-2')"><div class="set-cb">✓</div><div class="set-info"><div class="set-name">Serie 2 — 12 repeticiones</div><div class="set-reps">Mismo peso · Misma técnica</div></div><div class="set-rest">60 seg</div></div>
+        <div class="set-row" onclick="toggleSet(this,'cnt-4-2',3,'c-4-2')"><div class="set-cb">✓</div><div class="set-info"><div class="set-name">Serie 3 — 12 repeticiones</div><div class="set-reps">¡Última serie de la semana! 🏆</div></div><div class="set-rest">—</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 04 -->
+  <div class="exercise-card" id="c-4-3">
+    <div class="ex-top" onclick="toggleTip('tip-4-3')">
+      <div class="ex-num">04</div>
+      <div class="ex-info">
+        <div class="ex-name">Curl femoral con banda — Del curso</div>
+        <div class="ex-desc">Cierre de semana · Enfócate en la bajada lenta</div>
+        <div class="ex-badges"><span class="badge badge-curso">📚 DEL CURSO</span></div>
+        <button class="tip-toggle" onclick="event.stopPropagation();toggleTip('tip-4-3')">💡 Ver consejo ▾</button>
+      </div>
+      <a class="btn-yt" href="https://youtu.be/M2r7mtymQ3Y" target="_blank" onclick="event.stopPropagation()">▶ YouTube</a>
+    </div>
+    <div class="ex-tip" id="tip-4-3">Hoy enfócate en la bajada — <strong>3 segundos volviendo a la posición inicial</strong>. Esa fase excéntrica es donde más se fortalece el isquiotibial y más se protege la rodilla a largo plazo. Es el detalle que más principiantes ignoran y más diferencia hace.</div>
+    <div class="sets-tracker">
+      <div class="sets-header"><span class="sets-label">📋 Series</span><span class="sets-counter"><span id="cnt-4-3">0</span> / 3 completadas</span></div>
+      <div class="sets-list">
+        <div class="set-row" onclick="toggleSet(this,'cnt-4-3',3,'c-4-3')"><div class="set-cb">✓</div><div class="set-info"><div class="set-name">Serie 1 — 12 reps por pierna</div><div class="set-reps">Bajada en 3 seg · Sin balonear</div></div><div class="set-rest">45 seg</div></div>
+        <div class="set-row" onclick="toggleSet(this,'cnt-4-3',3,'c-4-3')"><div class="set-cb">✓</div><div class="set-info"><div class="set-name">Serie 2 — 12 reps por pierna</div><div class="set-reps">Misma calidad</div></div><div class="set-rest">45 seg</div></div>
+        <div class="set-row" onclick="toggleSet(this,'cnt-4-3',3,'c-4-3')"><div class="set-cb">✓</div><div class="set-info"><div class="set-name">Serie 3 — 12 reps por pierna</div><div class="set-reps">¡Última serie de la semana! 🎉</div></div><div class="set-rest">—</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARDIO LISS VIERNES -->
+  <div class="section-title">🔥 Cardio LISS — Cierre de semana</div>
+  <div class="cardio-block">
+    <div class="cardio-header">
+      <div class="cardio-icon">🏃</div>
+      <div>
+        <div class="cardio-title">Elíptica — Cierre metabólico</div>
+        <div class="cardio-sub">Ritmo progresivo · Los últimos minutos son los que más grasa queman</div>
+      </div>
+      <div class="cardio-kcal">~200 kcal</div>
+    </div>
+    <div style="padding:0 16px 12px 16px">
+      <a class="btn-yt" href="https://youtu.be/WUNchrRK394" target="_blank" style="display:inline-flex">▶ Ver video de cardio en YouTube</a>
+    </div>
+    <div class="cardio-steps">
+      <div class="cardio-step" onclick="toggleCardio(this)"><div class="cs-cb">✓</div><span class="cs-text">Bloque 1 — Ritmo suave · Recupera la respiración</span><span class="cs-time">5 min</span></div>
+      <div class="cardio-step" onclick="toggleCardio(this)"><div class="cs-cb">✓</div><span class="cs-text">Bloque 2 — Sube a ritmo moderado-fuerte</span><span class="cs-time">10 min</span></div>
+      <div class="cardio-step" onclick="toggleCardio(this)"><div class="cs-cb">✓</div><span class="cs-text">Bloque 3 — Enfría · Ritmo muy suave</span><span class="cs-time">5 min</span></div>
+    </div>
+  </div>
+
+  <div class="day-done-wrap"><button class="btn-day-done" onclick="markDone(4)">🏆 ¡Semana completada! ¡Excelente trabajo!</button></div>
+</div>
+
+</main>
+
+<script>
+// El progreso se guarda automáticamente en el navegador mediante localStorage.
+// Esto significa que si cierras el archivo y lo vuelves a abrir en el MISMO
+// navegador del mismo dispositivo, tu progreso estará intacto.
+// Al tocar "Reiniciar" se borra todo para empezar la semana de nuevo.
+
+let setsState = JSON.parse(localStorage.getItem('rp2_sets') || '{}');
+let daysState = JSON.parse(localStorage.getItem('rp2_days') || '{}');
+
+window.addEventListener('DOMContentLoaded', () => {
+  restoreState();
+  recalcProgress();
+});
+
+function restoreState() {
+  // Cada serie tiene un ID único basado en su posición en el DOM
+  document.querySelectorAll('.set-row').forEach((row, i) => {
+    row.dataset.idx = i; // asignamos un índice numérico como clave
+    if (setsState[i]) row.classList.add('done');
+  });
+  Object.keys(daysState).forEach(d => {
+    if (daysState[d]) document.getElementById('tab' + d)?.classList.add('done');
+  });
+  // Actualiza los contadores visibles
+  document.querySelectorAll('.exercise-card').forEach(card => syncCardCounter(card));
+}
+
+// ── Navegación entre días ─────────────────────────────────────────
+function showDay(idx) {
+  document.querySelectorAll('.day-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.day-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('day' + idx).classList.add('active');
+  document.getElementById('tab' + idx).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ── Toggle del consejo técnico ────────────────────────────────────
+function toggleTip(id) {
+  const tip = document.getElementById(id);
+  if (!tip) return;
+  tip.classList.toggle('show');
+}
+
+// ── Marcar/desmarcar una serie ────────────────────────────────────
+// Recibe el elemento .set-row directamente (this), el id del contador,
+// el total de series y el id de la tarjeta padre.
+function toggleSet(row, cntId, total, cardId) {
+  row.classList.toggle('done');
+  // Guardamos el estado usando el índice numérico del elemento
+  setsState[row.dataset.idx] = row.classList.contains('done');
+  localStorage.setItem('rp2_sets', JSON.stringify(setsState));
+
+  const card = document.getElementById(cardId);
+  syncCardCounter(card);
+  recalcProgress();
+}
+
+// Sincroniza el contador "X / 3 completadas" y el color de borde de la tarjeta
+function syncCardCounter(card) {
+  if (!card) return;
+  const rows  = card.querySelectorAll('.set-row');
+  const done  = card.querySelectorAll('.set-row.done').length;
+  const total = rows.length;
+  // Encuentra el span del contador dentro de esta tarjeta
+  const cnt = card.querySelector('.sets-counter span');
+  if (cnt) cnt.textContent = done;
+  // Tarjeta en verde cuando todas las series están hechas
+  if (done >= total && total > 0) card.classList.add('all-done');
+  else card.classList.remove('all-done');
+}
+
+// Calcula el porcentaje global de la semana
+function recalcProgress() {
+  const all  = document.querySelectorAll('.set-row').length;
+  const done = document.querySelectorAll('.set-row.done').length;
+  const pct  = all > 0 ? Math.round((done / all) * 100) : 0;
+  document.getElementById('pct').textContent  = pct;
+  document.getElementById('fill').style.width = pct + '%';
+}
+
+// ── Marcar día completo ───────────────────────────────────────────
+function markDone(dayIdx) {
+  daysState[dayIdx] = true;
+  localStorage.setItem('rp2_days', JSON.stringify(daysState));
+  document.getElementById('tab' + dayIdx).classList.add('done');
+  // Avanza automáticamente al día siguiente si no es viernes
+  if (dayIdx < 4) setTimeout(() => showDay(dayIdx + 1), 350);
+}
+
+// ── Toggle cardio step checkbox ───────────────────────────────────
+function toggleCardio(step) {
+  step.classList.toggle('done');
+  recalcProgress();
+}
+
+// ── Reiniciar toda la semana ──────────────────────────────────────
+function resetAll() {
+  if (!confirm('¿Reiniciar todo el progreso de la semana?')) return;
+  setsState = {}; daysState = {};
+  localStorage.removeItem('rp2_sets');
+  localStorage.removeItem('rp2_days');
+  document.querySelectorAll('.set-row').forEach(r => r.classList.remove('done'));
+  document.querySelectorAll('.exercise-card').forEach(c => c.classList.remove('all-done'));
+  document.querySelectorAll('.day-tab').forEach(t => t.classList.remove('done'));
+  document.querySelectorAll('.sets-counter span').forEach(s => s.textContent = '0');
+  document.querySelectorAll('.cardio-step').forEach(s => s.classList.remove('done'));
+  recalcProgress();
+}
+</script>
+</body>
+</html>
